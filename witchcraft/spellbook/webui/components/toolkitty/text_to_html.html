@@ -1,22 +1,20 @@
 <div class="tk-tool" data-tk-tool="text_to_html">
   <header class="tk-tool-header">
     <h2 class="tk-tool-title">Text to HTML Converter</h2>
-    <p class="tk-tool-desc">Converts plain text to escaped HTML (<p>/<br>) or converts HTML back to plain text.</p>
+    <p class="tk-tool-desc">Converts plain text to escaped HTML (&lt;p&gt;/&lt;br&gt;) or converts HTML back to plain text.</p>
   </header>
   <form class="tk-form">
     <div class="tk-row">
 <div class="tk-field"><label class="tk-label" for="tk_mode">Mode</label><select class="tk-select" id="tk_mode" name="mode">
-<option value="text_to_html" selected>Text -> HTML</option>
-<option value="html_to_text">HTML -> Text</option>
+<option value="text_to_html" selected>Text -&gt; HTML</option>
+<option value="html_to_text">HTML -&gt; Text</option>
 </select></div>
-</div><label class="tk-field-inline"><input type="checkbox" id="tk_wrap_paragraphs" name="wrap_paragraphs" checked><span>Wrap blocks in <p></span></label><div class="tk-field"><label class="tk-label" for="tk_text">Input</label><textarea class="tk-textarea" id="tk_text" name="text" placeholder="Enter text or HTML..."></textarea></div>
+</div><label class="tk-field-inline"><input type="checkbox" id="tk_wrap_paragraphs" name="wrap_paragraphs" checked><span>Wrap blocks in &lt;p&gt;</span></label><div class="tk-field"><label class="tk-label" for="tk_text">Input</label><textarea class="tk-textarea" id="tk_text" name="text" placeholder="Enter text or HTML..."></textarea></div>
     <div class="tk-actions">
       <button type="submit" class="tk-btn">Convert</button>
       <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
-      
     </div>
   </form>
-  
   <div class="tk-result-box">
     <div class="tk-result-bar">
       <span class="tk-result-label">OUTPUT</span>

@@ -1043,7 +1043,7 @@
 
                         <div class="dash-card">
                             <h4 class="dash-card-title">
-                                <span>🧠 Memory & Swap</span>
+                                <span>🧠 Memory &amp; Swap</span>
                                 <span id="dash-mem-percent" class="dash-metric">0%</span>
                             </h4>
                             <div class="dash-body-row">
@@ -1101,17 +1101,17 @@
                     <div class="dash-card dash-card-full">
                         <h4 class="dash-card-title">
                             <span>🔥 Active Processes (HTOP)</span>
-                            <span class="dash-muted-sm">Top CPU & Memory Consumers</span>
+                            <span class="dash-muted-sm">Top CPU &amp; Memory Consumers</span>
                         </h4>
                         <div class="dash-table-wrap">
                             <table class="dash-table">
                                 <thead>
                                     <tr>
-                                        <th>PID</th>
-                                        <th>USER</th>
-                                        <th>CPU%</th>
-                                        <th>MEM%</th>
-                                        <th>COMMAND</th>
+                                        <th scope="col">PID</th>
+                                        <th scope="col">USER</th>
+                                        <th scope="col">CPU%</th>
+                                        <th scope="col">MEM%</th>
+                                        <th scope="col">COMMAND</th>
                                     </tr>
                                 </thead>
                                 <tbody id="dash-process-tbody">
@@ -1331,7 +1331,7 @@
                 <header class="sec-header">
                     <span><em>WitchcraftFEX</em></span>
                 </header>
-                <iframe src="book.html" class="outputer outputer-xl" frameborder="0"
+                <iframe src="book.html" title="WitchcraftFEX Handbook" class="outputer outputer-xl"
                     sandbox="allow-scripts allow-same-origin"></iframe>
 
             </section>
@@ -1342,7 +1342,7 @@
                 <header class="sec-header">
                     <span><em>ToolKitty</em></span>
                 </header>
-                <iframe src="toolkitty.html" class="outputer outputer-xl" frameborder="0"
+                <iframe src="toolkitty.html" title="ToolKitty" class="outputer outputer-xl"
                     sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"></iframe>
 
             </section>
@@ -1353,11 +1353,11 @@
                     <div class="haki-search-ctn">
                         <input type="text" class="haki_search" id="haki_search" name="haki_search"
                             placeholder="Enter NettravalerEX.v6 script here!">
-                        <input class="haki_search haki_go" type="submit" hx-get="http://localhost:5500"
-                            hx-include="#haki_search" hx-target="#haki_output">
+                        <button type="submit" class="haki_search haki_go" hx-get="http://localhost:5500"
+                            hx-include="#haki_search" hx-target="#haki_output">Go</button>
                     </div>
                     <div class="outputer haki_putter" id="haki_output">
-                        <p>neko hackers inside >_<< /p>
+                        <p>neko hackers inside &gt;_&lt;</p>
                     </div>
                 </div>
             </section>
@@ -1396,8 +1396,8 @@
 
                     <form id="harpia-chat-form" class="harpia-chat-form" onsubmit="sendHarpiaMessage(event)">
                         <input type="text" id="harpia-input" class="harpia-input"
-                            placeholder="Ask Harpia AI or run /mcp <tool> <json>, /xcript <code>, or /shell <cmd>..."
-                            autocomplete="off" />
+                            placeholder="Ask Harpia AI or run /mcp &lt;tool&gt; &lt;json&gt;, /xcript &lt;code&gt;, or /shell &lt;cmd&gt;..."
+                            autocomplete="off">
                         <button type="submit" id="harpia-send-btn" class="form-text-submit harpia-send-btn">
                             Send
                         </button>
@@ -1405,7 +1405,7 @@
                 </div>
 
                 <div id="harpia-llama-view" class="harpia-llama-view">
-                    <iframe src="http://localhost:5599" class="outputer outputer-xl" frameborder="0"></iframe>
+                    <iframe src="http://localhost:5599" title="Harpia Llama UI" class="outputer outputer-xl"></iframe>
                 </div>
 
                 <script>
@@ -1626,40 +1626,43 @@
                     <div class="settings-wallpaper">
 
                         <div class="settings-wallpaper-ctn theme-swatch-witchcraft">
-                            <button type="button" class="wallpaper-selector bg-4"
+                            <button type="button" class="wallpaper-selector bg-4" aria-label="Apply Witchcraft theme"
                                 onclick="applyTheme('witchcraft')"></button>
                             <h3>Witchcraft (Default)</h3>
                         </div>
 
                         <div class="settings-wallpaper-ctn theme-swatch-neon">
-                            <button type="button" class="wallpaper-selector bg-0" onclick="applyTheme('neon')"></button>
+                            <button type="button" class="wallpaper-selector bg-0" aria-label="Apply Neon Purple theme"
+                                onclick="applyTheme('neon')"></button>
                             <h3>Neon Purple</h3>
                         </div>
 
                         <div class="settings-wallpaper-ctn theme-swatch-embers">
-                            <button type="button" class="wallpaper-selector bg-5"
+                            <button type="button" class="wallpaper-selector bg-5" aria-label="Apply Embers theme"
                                 onclick="applyTheme('embers')"></button>
                             <h3>Embers</h3>
                         </div>
 
                         <div class="settings-wallpaper-ctn theme-swatch-lucy">
-                            <button type="button" class="wallpaper-selector bg-1" onclick="applyTheme('lucy')"></button>
+                            <button type="button" class="wallpaper-selector bg-1" aria-label="Apply Lucy theme"
+                                onclick="applyTheme('lucy')"></button>
                             <h3>Lucy</h3>
                         </div>
 
                         <div class="settings-wallpaper-ctn theme-swatch-cyberpunk">
-                            <button type="button" class="wallpaper-selector bg-2"
+                            <button type="button" class="wallpaper-selector bg-2" aria-label="Apply Cyberpunk 2077 theme"
                                 onclick="applyTheme('cyberpunk')"></button>
                             <h3>Cyberpunk 2077</h3>
                         </div>
 
                         <div class="settings-wallpaper-ctn theme-swatch-neon">
-                            <button type="button" class="wallpaper-selector bg-3" onclick="applyTheme('neko')"></button>
+                            <button type="button" class="wallpaper-selector bg-3" aria-label="Apply Neko girl theme"
+                                onclick="applyTheme('neko')"></button>
                             <h3>Neko girl</h3>
                         </div>
 
                         <div class="settings-wallpaper-ctn theme-swatch-darkwaves">
-                            <button type="button" class="wallpaper-selector bg-6"
+                            <button type="button" class="wallpaper-selector bg-6" aria-label="Apply Dark waves theme"
                                 onclick="applyTheme('darkwaves')"></button>
                             <h3>Dark waves</h3>
                         </div>
@@ -1675,8 +1678,8 @@
         </div>
         <div class="container chat" id="ia_chatbot_win">
             <div class="chat-toolbar">
-                <button class="chat-btn">M</button>
-                <button class="chat-btn" hx-on:click="
+                <button type="button" class="chat-btn">M</button>
+                <button type="button" class="chat-btn" hx-on:click="
                         if (document.getElementById('ia_chatbot_win').style.display === 'none' || document.getElementById('ia_chatbot_win').style.display === '') {
                         document.querySelector('main').style.gridTemplateColumns = '300px 2fr 1fr';
                         document.getElementById('ia_chatbot_win').style.display = 'block';
@@ -1686,10 +1689,10 @@
                         }
                     ">X</button>
             </div>
-            <iframe src="http://localhost:5599" frameborder="0" class="outputer chat-iframe"></iframe>
+            <iframe src="http://localhost:5599" title="AI Chatbot" class="outputer chat-iframe"></iframe>
         </div>
     </main>
+    <script src="assets/oneko.js"></script>
 </body>
-<script src="assets/oneko.js"></script>
 
 </html>

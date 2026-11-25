@@ -76,6 +76,8 @@ def _field_checkbox(name, label, checked=True):
 
 
 def _wrap_tool(slug, title, desc, form_body, submit_label="Run", extra_actions="", extra_after=""):
+    extra_act_line = f"\n      {extra_actions}" if extra_actions else ""
+    extra_after_line = f"\n  {extra_after}" if extra_after else ""
     return f"""<div class="tk-tool" data-tk-tool="{slug}">
   <header class="tk-tool-header">
     <h2 class="tk-tool-title">{title}</h2>
@@ -85,11 +87,9 @@ def _wrap_tool(slug, title, desc, form_body, submit_label="Run", extra_actions="
     {form_body}
     <div class="tk-actions">
       <button type="submit" class="tk-btn">{submit_label}</button>
-      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
-      {extra_actions}
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>{extra_act_line}
     </div>
-  </form>
-  {extra_after}
+  </form>{extra_after_line}
   <div class="tk-result-box">
     <div class="tk-result-bar">
       <span class="tk-result-label">OUTPUT</span>
@@ -246,9 +246,9 @@ GROUPS = [
                      _row(_field_input("word", "Target Word (optional)", "text", "", "e.g. system")) +
                      _field_checkbox("case_sensitive", "Case sensitive", False) +
                      _field_textarea("text", "Text", "Paste text here..."), "", ""),
-                    ("text_to_html", "Text to HTML Converter", "Converts plain text to escaped HTML (<p>/<br>) or converts HTML back to plain text.", "Convert",
-                     _row(_field_select("mode", "Mode", [("text_to_html", "Text -> HTML"), ("html_to_text", "HTML -> Text")], "text_to_html")) +
-                     _field_checkbox("wrap_paragraphs", "Wrap blocks in <p>", True) +
+                    ("text_to_html", "Text to HTML Converter", "Converts plain text to escaped HTML (&lt;p&gt;/&lt;br&gt;) or converts HTML back to plain text.", "Convert",
+                     _row(_field_select("mode", "Mode", [("text_to_html", "Text -&gt; HTML"), ("html_to_text", "HTML -&gt; Text")], "text_to_html")) +
+                     _field_checkbox("wrap_paragraphs", "Wrap blocks in &lt;p&gt;", True) +
                      _field_textarea("text", "Input", "Enter text or HTML..."), "", ""),
                     ("cut_text", "Cut Text", "Slices a substring by start and end index (full text or per line).", "Cut",
                      _row(_field_input("start", "Start Index", "number", "0"), _field_input("end", "End Index (empty = end)", "number", "")) +
@@ -267,7 +267,7 @@ GROUPS = [
                     ("custom_letters", "Custom Letters", "Applies ASCII frames, leetspeak, and Unicode styles to text.", "Generate",
                      _row(_field_input("text", "Text", "text", "Witchcraft"),
                           _field_select("style", "Style", [("all", "All"), ("box", "Box"), ("brackets", "Brackets"), ("slashes", "Slashes"), ("ascii_banner", "Banner"), ("leet", "Leet"), ("bold", "Bold"), ("monospace", "Monospace"), ("fullwidth", "Fullwidth")], "all")), "", ""),
-                    ("case_converter", "Uppercase & Lowercase", "Converts text case (UPPER, lower, Title, Sentence, Alternating, camelCase, snake_case, kebab-case).", "Convert",
+                    ("case_converter", "Uppercase &amp; Lowercase", "Converts text case (UPPER, lower, Title, Sentence, Alternating, camelCase, snake_case, kebab-case).", "Convert",
                      _row(_field_select("mode", "Format", [("upper", "UPPERCASE"), ("lower", "lowercase"), ("title", "Title Case"), ("sentence", "Sentence case"), ("alternating", "AlTeRnAtInG"), ("camel", "camelCase"), ("snake", "snake_case"), ("kebab", "kebab-case")], "upper")) +
                      _field_textarea("text", "Text", "Enter text..."), "", ""),
                     ("number_to_words", "Number to Words", "Spells out integers, decimals, or currency amounts in English words.", "Convert",
@@ -348,7 +348,7 @@ GROUPS = [
             },
             {
                 "id": "dates",
-                "title": "Date & Time",
+                "title": "Date &amp; Time",
                 "open": False,
                 "tools": [
                     ("days_between_dates", "Days Between Dates", "Calculates difference in days, business days, weeks, months, years, and hours.", "Calculate",
