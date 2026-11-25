@@ -1,0 +1,38 @@
+<div class="tk-tool" data-tk-tool="alphabetical_order">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Alphabetical Order</h2>
+    <p class="tk-tool-desc">Sorts lines or comma-separated items alphabetically.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_order">Order</label><select class="tk-select" id="tk_order" name="order">
+<option value="asc" selected>Ascending (A-Z)</option>
+<option value="desc">Descending (Z-A)</option>
+</select></div>
+<div class="tk-field"><label class="tk-label" for="tk_separator">Separator</label><select class="tk-select" id="tk_separator" name="separator">
+<option value="line" selected>Newline</option>
+<option value="comma">Comma</option>
+</select></div>
+</div><div class="tk-row">
+<label class="tk-field-inline"><input type="checkbox" id="tk_remove_duplicates" name="remove_duplicates"><span>Remove duplicates</span></label>
+<label class="tk-field-inline"><input type="checkbox" id="tk_case_sensitive" name="case_sensitive"><span>Case sensitive</span></label>
+</div><div class="tk-field"><label class="tk-label" for="tk_text">Items</label><textarea class="tk-textarea" id="tk_text" name="text" placeholder="One item per line..."></textarea></div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Sort</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

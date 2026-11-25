@@ -1,0 +1,26 @@
+<div class="tk-tool" data-tk-tool="character_counter">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Character Counter</h2>
+    <p class="tk-tool-desc">Counts characters (with/without spaces), words, lines, paragraphs, and UTF-8 bytes.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-field"><label class="tk-label" for="tk_text">Text</label><textarea class="tk-textarea" id="tk_text" name="text" placeholder="Type or paste text..."></textarea></div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Count</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

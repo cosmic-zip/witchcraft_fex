@@ -1,0 +1,26 @@
+<div class="tk-tool" data-tk-tool="spell_checker">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Spell Checker</h2>
+    <p class="tk-tool-desc">Fixes common typos, normalizes spacing, and suggests corrections via Levenshtein distance locally.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-field"><label class="tk-label" for="tk_text">Text</label><textarea class="tk-textarea" id="tk_text" name="text" placeholder="Enter text to check..."></textarea></div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Check</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<div class="tk-tool" data-tk-tool="split_string">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Split String</h2>
+    <p class="tk-tool-desc">Splits text by delimiter or fixed chunk length.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_mode">Mode</label><select class="tk-select" id="tk_mode" name="mode">
+<option value="delimiter" selected>By Delimiter</option>
+<option value="chunk">By Fixed Size</option>
+</select></div>
+<div class="tk-field"><label class="tk-label" for="tk_delimiter">Delimiter</label><input class="tk-input" id="tk_delimiter" name="delimiter" type="text" value=","></div>
+<div class="tk-field"><label class="tk-label" for="tk_size">Chunk Size</label><input class="tk-input" id="tk_size" name="size" type="number" value="10" step="any"></div>
+</div><label class="tk-field-inline"><input type="checkbox" id="tk_trim" name="trim" checked><span>Trim whitespace</span></label><div class="tk-field"><label class="tk-label" for="tk_text">Text</label><textarea class="tk-textarea" id="tk_text" name="text" placeholder="item1, item2, item3"></textarea></div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Split</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

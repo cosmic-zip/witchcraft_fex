@@ -1,0 +1,36 @@
+<div class="tk-tool" data-tk-tool="percentage">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Percentage</h2>
+    <p class="tk-tool-desc">Calculates percentages, ratios, increases, decreases, and percent change.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_mode">Operation</label><select class="tk-select" id="tk_mode" name="mode">
+<option value="part" selected>A% of B</option>
+<option value="ratio">A is what % of B</option>
+<option value="increase">Increase A by B%</option>
+<option value="decrease">Decrease A by B%</option>
+<option value="change">% change from A to B</option>
+</select></div>
+<div class="tk-field"><label class="tk-label" for="tk_a">Value A</label><input class="tk-input" id="tk_a" name="a" type="number" value="25" step="any"></div>
+<div class="tk-field"><label class="tk-label" for="tk_b">Value B</label><input class="tk-input" id="tk_b" name="b" type="number" value="200" step="any"></div>
+</div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Calculate</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

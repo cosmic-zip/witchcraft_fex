@@ -1,0 +1,39 @@
+<div class="tk-tool" data-tk-tool="custom_letters">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Custom Letters</h2>
+    <p class="tk-tool-desc">Applies ASCII frames, leetspeak, and Unicode styles to text.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_text">Text</label><input class="tk-input" id="tk_text" name="text" type="text" value="Witchcraft"></div>
+<div class="tk-field"><label class="tk-label" for="tk_style">Style</label><select class="tk-select" id="tk_style" name="style">
+<option value="all" selected>All</option>
+<option value="box">Box</option>
+<option value="brackets">Brackets</option>
+<option value="slashes">Slashes</option>
+<option value="ascii_banner">Banner</option>
+<option value="leet">Leet</option>
+<option value="bold">Bold</option>
+<option value="monospace">Monospace</option>
+<option value="fullwidth">Fullwidth</option>
+</select></div>
+</div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Generate</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

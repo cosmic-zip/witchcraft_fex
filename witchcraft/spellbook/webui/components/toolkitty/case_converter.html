@@ -1,0 +1,37 @@
+<div class="tk-tool" data-tk-tool="case_converter">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Uppercase & Lowercase</h2>
+    <p class="tk-tool-desc">Converts text case (UPPER, lower, Title, Sentence, Alternating, camelCase, snake_case, kebab-case).</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_mode">Format</label><select class="tk-select" id="tk_mode" name="mode">
+<option value="upper" selected>UPPERCASE</option>
+<option value="lower">lowercase</option>
+<option value="title">Title Case</option>
+<option value="sentence">Sentence case</option>
+<option value="alternating">AlTeRnAtInG</option>
+<option value="camel">camelCase</option>
+<option value="snake">snake_case</option>
+<option value="kebab">kebab-case</option>
+</select></div>
+</div><div class="tk-field"><label class="tk-label" for="tk_text">Text</label><textarea class="tk-textarea" id="tk_text" name="text" placeholder="Enter text..."></textarea></div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Convert</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

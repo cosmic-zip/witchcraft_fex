@@ -1,0 +1,30 @@
+<div class="tk-tool" data-tk-tool="newline_replacer">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Remove or Replace \n</h2>
+    <p class="tk-tool-desc">Removes line breaks, replaces them with a delimiter, or collapses blank lines.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_replacement">Replace \n with</label><input class="tk-input" id="tk_replacement" name="replacement" type="text" value=" " placeholder="e.g. space, comma, or empty"></div>
+</div><label class="tk-field-inline"><input type="checkbox" id="tk_blank_only" name="blank_only"><span>Collapse extra blank lines only</span></label><div class="tk-field"><label class="tk-label" for="tk_text">Text</label><textarea class="tk-textarea" id="tk_text" name="text" placeholder="Line 1
+Line 2
+Line 3"></textarea></div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Process</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

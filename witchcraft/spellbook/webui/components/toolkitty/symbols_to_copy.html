@@ -1,0 +1,36 @@
+<div class="tk-tool" data-tk-tool="symbols_to_copy">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Symbols to Copy</h2>
+    <p class="tk-tool-desc">Local Unicode symbol catalog with click-to-copy.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_category">Category</label><select class="tk-select" id="tk_category" name="category" data-tk-symbol-cat>
+<option value="all" selected>All</option>
+<option value="arrows">Arrows</option>
+<option value="math">Math</option>
+<option value="currency">Currency</option>
+<option value="punctuation">Punctuation</option>
+<option value="blocks">Blocks/Box</option>
+<option value="geometric">Geometric</option>
+</select></div>
+</div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Filter</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  <div data-tk-symbols></div>
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

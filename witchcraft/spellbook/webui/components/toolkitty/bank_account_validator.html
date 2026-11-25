@@ -1,0 +1,38 @@
+<div class="tk-tool" data-tk-tool="bank_account_validator">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Bank Account Validator</h2>
+    <p class="tk-tool-desc">Validates branch and account check digits for supported banks.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_bank">Bank</label><select class="tk-select" id="tk_bank" name="bank">
+<option value="001" selected>001 - Banco do Brasil</option>
+<option value="237">237 - Bradesco</option>
+<option value="341">341 - Itau Unibanco</option>
+<option value="104">104 - Caixa Economica</option>
+<option value="033">033 - Santander</option>
+</select></div>
+<div class="tk-field"><label class="tk-label" for="tk_operation">Operation (Caixa)</label><input class="tk-input" id="tk_operation" name="operation" type="text" value="001"></div>
+</div><div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_branch">Branch</label><input class="tk-input" id="tk_branch" name="branch" type="text" placeholder="e.g. 1234-5"></div>
+<div class="tk-field"><label class="tk-label" for="tk_account">Account</label><input class="tk-input" id="tk_account" name="account" type="text" placeholder="e.g. 00123456-7"></div>
+</div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Validate</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

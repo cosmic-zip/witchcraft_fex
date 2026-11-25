@@ -1,0 +1,62 @@
+<div class="tk-tool" data-tk-tool="person_generator">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Person Generator</h2>
+    <p class="tk-tool-desc">Generates a complete synthetic person profile with valid CPF, RG, address, and contact info.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_gender">Gender</label><select class="tk-select" id="tk_gender" name="gender">
+<option value="random" selected>Random</option>
+<option value="m">Male</option>
+<option value="f">Female</option>
+</select></div>
+<div class="tk-field"><label class="tk-label" for="tk_state">State (UF)</label><select class="tk-select" id="tk_state" name="state">
+<option value="" selected>Random</option>
+<option value="AC">AC</option>
+<option value="AL">AL</option>
+<option value="AP">AP</option>
+<option value="AM">AM</option>
+<option value="BA">BA</option>
+<option value="CE">CE</option>
+<option value="DF">DF</option>
+<option value="ES">ES</option>
+<option value="GO">GO</option>
+<option value="MA">MA</option>
+<option value="MT">MT</option>
+<option value="MS">MS</option>
+<option value="MG">MG</option>
+<option value="PA">PA</option>
+<option value="PB">PB</option>
+<option value="PR">PR</option>
+<option value="PE">PE</option>
+<option value="PI">PI</option>
+<option value="RJ">RJ</option>
+<option value="RN">RN</option>
+<option value="RS">RS</option>
+<option value="RO">RO</option>
+<option value="RR">RR</option>
+<option value="SC">SC</option>
+<option value="SP">SP</option>
+<option value="SE">SE</option>
+<option value="TO">TO</option>
+</select></div>
+</div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Generate</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

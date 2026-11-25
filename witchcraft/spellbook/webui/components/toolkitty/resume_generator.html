@@ -1,0 +1,33 @@
+<div class="tk-tool" data-tk-tool="resume_generator">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Resume Generator</h2>
+    <p class="tk-tool-desc">Generates a structured plain-text resume ready to copy or download.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_name">Full Name</label><input class="tk-input" id="tk_name" name="name" type="text" placeholder="e.g. Alice Carter"></div>
+<div class="tk-field"><label class="tk-label" for="tk_role">Target Role</label><input class="tk-input" id="tk_role" name="role" type="text" placeholder="e.g. Security Engineer"></div>
+</div><div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_email">Email</label><input class="tk-input" id="tk_email" name="email" type="text" placeholder="alice@example.com"></div>
+<div class="tk-field"><label class="tk-label" for="tk_phone">Phone</label><input class="tk-input" id="tk_phone" name="phone" type="text" placeholder="+1 (555) 010-9900"></div>
+<div class="tk-field"><label class="tk-label" for="tk_location">Location</label><input class="tk-input" id="tk_location" name="location" type="text" placeholder="Austin, TX"></div>
+</div><div class="tk-field"><label class="tk-label" for="tk_objective">Objective</label><textarea class="tk-textarea" id="tk_objective" name="objective" placeholder="Career objective..."></textarea></div><div class="tk-field"><label class="tk-label" for="tk_summary">Professional Summary</label><textarea class="tk-textarea" id="tk_summary" name="summary" placeholder="Summary of qualifications..."></textarea></div><div class="tk-field"><label class="tk-label" for="tk_experience">Experience</label><textarea class="tk-textarea" id="tk_experience" name="experience" placeholder="Company - Role (Period)..."></textarea></div><div class="tk-field"><label class="tk-label" for="tk_education">Education</label><textarea class="tk-textarea" id="tk_education" name="education" placeholder="Institution - Degree (Year)..."></textarea></div><div class="tk-field"><label class="tk-label" for="tk_skills">Skills</label><textarea class="tk-textarea" id="tk_skills" name="skills" placeholder="Python, Linux, Networking, Security..."></textarea></div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Generate Resume</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

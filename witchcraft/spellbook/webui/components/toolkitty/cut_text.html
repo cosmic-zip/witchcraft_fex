@@ -1,0 +1,29 @@
+<div class="tk-tool" data-tk-tool="cut_text">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Cut Text</h2>
+    <p class="tk-tool-desc">Slices a substring by start and end index (full text or per line).</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_start">Start Index</label><input class="tk-input" id="tk_start" name="start" type="number" value="0" step="any"></div>
+<div class="tk-field"><label class="tk-label" for="tk_end">End Index (empty = end)</label><input class="tk-input" id="tk_end" name="end" type="number" step="any"></div>
+</div><label class="tk-field-inline"><input type="checkbox" id="tk_per_line" name="per_line"><span>Apply per line</span></label><div class="tk-field"><label class="tk-label" for="tk_text">Text</label><textarea class="tk-textarea" id="tk_text" name="text" placeholder="Enter text..."></textarea></div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Cut</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="tk-tool" data-tk-tool="area_ellipse">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Ellipse Area</h2>
+    <p class="tk-tool-desc">Calculates ellipse area: pi x a x b.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_a">Semi-major Axis (a)</label><input class="tk-input" id="tk_a" name="a" type="number" value="5" step="any"></div>
+<div class="tk-field"><label class="tk-label" for="tk_b">Semi-minor Axis (b)</label><input class="tk-input" id="tk_b" name="b" type="number" value="3" step="any"></div>
+</div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Calculate</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

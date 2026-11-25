@@ -1,0 +1,26 @@
+<div class="tk-tool" data-tk-tool="renavam_validator">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">RENAVAM Validator</h2>
+    <p class="tk-tool-desc">Validates a 9-digit or 11-digit RENAVAM code.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-field"><label class="tk-label" for="tk_value">RENAVAM</label><input class="tk-input" id="tk_value" name="value" type="text" placeholder="11 digits"></div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Validate</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

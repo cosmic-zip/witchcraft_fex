@@ -1,0 +1,30 @@
+<div class="tk-tool" data-tk-tool="rule_of_three">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Rule of Three</h2>
+    <p class="tk-tool-desc">Solves A -> B :: C -> X (direct or inverse proportion).</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_a">A</label><input class="tk-input" id="tk_a" name="a" type="number" value="2" step="any"></div>
+<div class="tk-field"><label class="tk-label" for="tk_b">B</label><input class="tk-input" id="tk_b" name="b" type="number" value="10" step="any"></div>
+<div class="tk-field"><label class="tk-label" for="tk_c">C</label><input class="tk-input" id="tk_c" name="c" type="number" value="5" step="any"></div>
+</div><label class="tk-field-inline"><input type="checkbox" id="tk_inverse" name="inverse"><span>Inverse proportion</span></label>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Solve X</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

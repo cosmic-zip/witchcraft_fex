@@ -1,0 +1,32 @@
+<div class="tk-tool" data-tk-tool="roman_numerals">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Roman Numerals Converter</h2>
+    <p class="tk-tool-desc">Converts between Arabic numbers (1-3999) and Roman numerals.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_mode">Direction</label><select class="tk-select" id="tk_mode" name="mode">
+<option value="arabic_to_roman" selected>Arabic -> Roman</option>
+<option value="roman_to_arabic">Roman -> Arabic</option>
+</select></div>
+<div class="tk-field"><label class="tk-label" for="tk_value">Value</label><input class="tk-input" id="tk_value" name="value" type="text" value="2026" placeholder="e.g. 2026 or MMXXVI"></div>
+</div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Convert</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

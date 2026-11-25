@@ -1,0 +1,33 @@
+<div class="tk-tool" data-tk-tool="add_days_to_date">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Add Days to Date</h2>
+    <p class="tk-tool-desc">Adds days, weeks, months, or years to a date.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_date">Base Date</label><input class="tk-input" id="tk_date" name="date" type="date" value="2026-11-25"></div>
+<div class="tk-field"><label class="tk-label" for="tk_days">Days</label><input class="tk-input" id="tk_days" name="days" type="number" value="30" step="any"></div>
+</div><div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_weeks">Weeks</label><input class="tk-input" id="tk_weeks" name="weeks" type="number" value="0" step="any"></div>
+<div class="tk-field"><label class="tk-label" for="tk_months">Months</label><input class="tk-input" id="tk_months" name="months" type="number" value="0" step="any"></div>
+<div class="tk-field"><label class="tk-label" for="tk_years">Years</label><input class="tk-input" id="tk_years" name="years" type="number" value="0" step="any"></div>
+</div><label class="tk-field-inline"><input type="checkbox" id="tk_business_only" name="business_only"><span>Count business days only</span></label>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Add</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

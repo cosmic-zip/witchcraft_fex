@@ -1,0 +1,31 @@
+<div class="tk-tool" data-tk-tool="vehicle_generator">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Vehicle Generator</h2>
+    <p class="tk-tool-desc">Generates complete synthetic vehicle data (make, model, year, color, RENAVAM, plate, VIN).</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_format">Plate Format</label><select class="tk-select" id="tk_format" name="format">
+<option value="mercosul" selected>Mercosul (AAA0A00)</option>
+<option value="legacy">Legacy (AAA-0000)</option>
+</select></div>
+</div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Generate</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

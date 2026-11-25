@@ -1,0 +1,33 @@
+<div class="tk-tool" data-tk-tool="random_number_generator">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Random Number Generator</h2>
+    <p class="tk-tool-desc">Generates random integers within a custom range.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_min">Minimum</label><input class="tk-input" id="tk_min" name="min" type="number" value="1" step="any"></div>
+<div class="tk-field"><label class="tk-label" for="tk_max">Maximum</label><input class="tk-input" id="tk_max" name="max" type="number" value="100" step="any"></div>
+<div class="tk-field"><label class="tk-label" for="tk_count">Count</label><input class="tk-input" id="tk_count" name="count" type="number" value="10" step="any"></div>
+</div><div class="tk-row">
+<label class="tk-field-inline"><input type="checkbox" id="tk_allow_duplicates" name="allow_duplicates" checked><span>Allow duplicates</span></label>
+<label class="tk-field-inline"><input type="checkbox" id="tk_sort" name="sort"><span>Sort output</span></label>
+</div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Generate</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

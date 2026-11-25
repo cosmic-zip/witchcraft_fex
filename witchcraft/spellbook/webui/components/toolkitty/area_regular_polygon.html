@@ -1,0 +1,29 @@
+<div class="tk-tool" data-tk-tool="area_regular_polygon">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Regular Polygon Area</h2>
+    <p class="tk-tool-desc">Calculates area, perimeter, and apothem of an N-sided regular polygon.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_sides">Number of Sides (N >= 3)</label><input class="tk-input" id="tk_sides" name="sides" type="number" value="8" step="any"></div>
+<div class="tk-field"><label class="tk-label" for="tk_side_length">Side Length</label><input class="tk-input" id="tk_side_length" name="side_length" type="number" value="5" step="any"></div>
+</div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Calculate</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

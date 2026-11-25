@@ -1,0 +1,38 @@
+<div class="tk-tool" data-tk-tool="area_triangle">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Triangle Area</h2>
+    <p class="tk-tool-desc">Calculates area using base x height or 3 sides (Heron's formula).</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_mode">Formula</label><select class="tk-select" id="tk_mode" name="mode">
+<option value="base_height" selected>Base x Height / 2</option>
+<option value="heron">3 Sides (Heron)</option>
+</select></div>
+</div><div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_base">Base</label><input class="tk-input" id="tk_base" name="base" type="number" value="10" step="any"></div>
+<div class="tk-field"><label class="tk-label" for="tk_height">Height</label><input class="tk-input" id="tk_height" name="height" type="number" value="6" step="any"></div>
+</div><div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_a">Side A (Heron)</label><input class="tk-input" id="tk_a" name="a" type="number" step="any"></div>
+<div class="tk-field"><label class="tk-label" for="tk_b">Side B (Heron)</label><input class="tk-input" id="tk_b" name="b" type="number" step="any"></div>
+<div class="tk-field"><label class="tk-label" for="tk_c">Side C (Heron)</label><input class="tk-input" id="tk_c" name="c" type="number" step="any"></div>
+</div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Calculate</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

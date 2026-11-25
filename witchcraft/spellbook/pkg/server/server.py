@@ -29,6 +29,7 @@ from typing import Tuple, Optional, Dict, Any
 DEFAULT_HOST = os.getenv("NT_SERVER_HOST", "0.0.0.0")
 DEFAULT_PORT = int(os.getenv("NT_SERVER_PORT", "5500"))
 DEFAULT_FOLDER = os.getenv("NT_SERVER_FOLDER", "spellbook/webui")
+_AUTO_PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 DEFAULT_ZTOKEN = os.getenv(
     "NT_COSMIC_SIGKEY",
     "b7a5f1f46944d5cc438646c547e20b177257608b5dfff41d7c5f063a6ea092fe"
@@ -294,6 +295,9 @@ class WitchcraftRequestHandler(BaseHTTPRequestHandler):
         # API: Real-time System Statistics Dashboard
         if path in ("/api/system/stats", "/api/stats"):
             try:
+                for candidate in (self.project_root, _AUTO_PROJECT_ROOT):
+                    if candidate and candidate not in sys.path:
+                        sys.path.insert(0, candidate)
                 from witchcraft.modules.system.nt_stats import get_system_metrics
                 stats = get_system_metrics()
                 self.send_json(200, stats)
@@ -694,6 +698,9 @@ def create_server(
     handler_class.auth_manager = AuthManager(username=username, password=password)
     handler_class.logger = logger
     handler_class.project_root = os.path.abspath(project_root)
+    for candidate in (handler_class.project_root, _AUTO_PROJECT_ROOT):
+        if candidate and candidate not in sys.path:
+            sys.path.insert(0, candidate)
 
     server = ThreadedHTTPServer((host, port), handler_class)
     return server, handler_class

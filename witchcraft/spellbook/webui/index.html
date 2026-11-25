@@ -1,27 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
 
-    <!DOCTYPE html>
-    <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="assets/ui.css">
+    <script src="assets/ui.js"></script>
+    <title>WitchcraftFEX</title>
+    <script>function toggleSection(sectionId) { const dc = document.getElementById('dynamic_tool_container'); if (dc) dc.style.display = 'none'; const sections = document.querySelectorAll('section'); sections.forEach(section => { if (section.id === sectionId) { section.style.display = 'block' } else { section.style.display = 'none' } }) }</script>
+    <script>function openDynamicTool() { document.querySelectorAll('section').forEach(s => s.style.display = 'none'); const dc = document.getElementById('dynamic_tool_container'); if (dc) dc.style.display = 'block'; }</script>
+    <script>function toggleCategory(catId) { const menu = document.getElementById(catId); if (!menu) return; if (menu.style.display === 'none' || menu.style.display === '') { menu.style.display = 'block'; } else { menu.style.display = 'none'; } }</script>
+    <script>function downloadDivAsTxt(divId, filename) { const div = document.getElementById(divId); if (!div) { console.error('Div not found:', divId); return } const text = div.textContent || ''; const blob = new Blob([text], { type: 'text/plain' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = filename || 'download.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url) }</script>
+    <script>function toggleOneko() { if (window.toggleOnekoImpl) { window.toggleOnekoImpl(); } else { const neko = document.getElementById('oneko'); const btn = document.getElementById('oneko_toggle_btn'); if (neko) { const isHidden = neko.style.display === 'none'; neko.style.display = isHidden ? 'block' : 'none'; if (btn) btn.innerText = isHidden ? '🐾 Neko: ON' : '🐾 Neko: OFF'; } } }</script>
+    <script>function applyTheme(theme) { document.documentElement.setAttribute('data-theme', theme); try { localStorage.setItem('wfex_theme', theme); } catch (e) { } document.querySelectorAll('iframe.outputer').forEach(f => { try { if (f.contentDocument && f.contentDocument.documentElement) f.contentDocument.documentElement.setAttribute('data-theme', theme); } catch (e) { } }); } (function () { try { const saved = localStorage.getItem('wfex_theme'); if (saved) document.documentElement.setAttribute('data-theme', saved); } catch (e) { } })();</script>
+</head>
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-        <link rel="stylesheet" href="assets/ui.css">
-        <script src="assets/ui.js"></script>
-        <title>WitchcraftFEX</title>
-        <script>function toggleSection(sectionId) { const dc = document.getElementById('dynamic_tool_container'); if (dc) dc.style.display = 'none'; const sections = document.querySelectorAll('section'); sections.forEach(section => { if (section.id === sectionId) { section.style.display = 'block' } else { section.style.display = 'none' } }) }</script>
-        <script>function openDynamicTool() { document.querySelectorAll('section').forEach(s => s.style.display = 'none'); const dc = document.getElementById('dynamic_tool_container'); if (dc) dc.style.display = 'block'; }</script>
-        <script>function toggleCategory(catId) { const menu = document.getElementById(catId); if (!menu) return; if (menu.style.display === 'none' || menu.style.display === '') { menu.style.display = 'block'; } else { menu.style.display = 'none'; } }</script>
-        <script>function downloadDivAsTxt(divId, filename) { const div = document.getElementById(divId); if (!div) { console.error('Div not found:', divId); return } const text = div.textContent || ''; const blob = new Blob([text], { type: 'text/plain' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = filename || 'download.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url) }</script>
-        <script>function toggleOneko() { if (window.toggleOnekoImpl) { window.toggleOnekoImpl(); } else { const neko = document.getElementById('oneko'); const btn = document.getElementById('oneko_toggle_btn'); if (neko) { const isHidden = neko.style.display === 'none'; neko.style.display = isHidden ? 'block' : 'none'; if (btn) btn.innerText = isHidden ? '🐾 Neko: ON' : '🐾 Neko: OFF'; } } }</script>
-        <script>function applyTheme(theme) { document.documentElement.setAttribute('data-theme', theme); try { localStorage.setItem('wfex_theme', theme); } catch (e) {} } (function () { try { const saved = localStorage.getItem('wfex_theme'); if (saved) document.documentElement.setAttribute('data-theme', saved); } catch (e) {} })();</script>
-    </head>
-
-    <body>
-        <header class="main-header">
-            <span><em>いらっしゃい</em></span>
-            <div class="header-actions">
-                <button type="button" id="oneko_toggle_btn" class="chat-w-act" onclick="toggleOneko()">🐾 Neko: ON</button>
-                <button type="submit" class="chat-w-act" hx-on:click="
+<body>
+    <header class="main-header">
+        <span><em>いらっしゃい</em></span>
+        <div class="header-actions">
+            <button type="button" id="oneko_toggle_btn" class="chat-w-act" onclick="toggleOneko()">🐾 Neko: ON</button>
+            <button type="submit" class="chat-w-act" hx-on:click="
                     if (document.getElementById('ia_chatbot_win').style.display === 'none' || document.getElementById('ia_chatbot_win').style.display === '') {
                     document.querySelector('main').style.gridTemplateColumns = '300px 2fr 1fr';
                     document.getElementById('ia_chatbot_win').style.display = 'block';
@@ -29,1836 +28,1250 @@
                     document.querySelector('main').style.gridTemplateColumns = '300px auto';
                     document.getElementById('ia_chatbot_win').style.display = 'none';
                     }">
-                        ✨ AI
-                </button>
-            </div>
-        </header>
-        <main>
-            <div class="sidebar">
-                <div>
-    <h3>Home</h3>
-    <button type="submit" class="sidebar-submit" onclick="toggleSection('default')">Home</button>
-    <h3>extensions</h3>
-        <button type="submit" class="sidebar-submit" onclick="toggleSection('default')">㊊ Home</button>
-<button type="submit" class="sidebar-submit" onclick="toggleSection('wfex_docs')">㊊ Handbook</button>
-<button type="submit" class="sidebar-submit" onclick="toggleSection('haki')">㊊ Haki search</button>
-<button type="submit" class="sidebar-submit" onclick="toggleSection('harpia_ai')">㊊ Harpia</button>
-<button type="submit" class="sidebar-submit" onclick="toggleSection('settings')">㊊ Settings</button>
-    <h3>categories</h3>
-        
-    <div class="category-group">
-        <button type="button" class="sidebar-category-btn" onclick="toggleCategory('cat_network')">NETWORK</button>
-        <div class="sidebar-category-menu" id="cat_network">
-            <button type="button" class="sidebar-submit"
-    hx-get="components/tools/mac.spoof.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    mac.spoof
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/mac.reset.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    mac.reset
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/mac.define.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    mac.define
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/blue.enable.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    blue.enable
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/blue.list.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    blue.list
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/capture.all.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    capture.all
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/capture.all.from_ip.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    capture.all.from_ip
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/capture.one.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    capture.one
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/capture.one.from_ip.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    capture.one.from_ip
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/ftp.connect.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    ftp.connect
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/map.dns.dirs.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    map.dns.dirs
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/map.dns.subdomain.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    map.dns.subdomain
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/map.local.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    map.local
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/map.myip.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    map.myip
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/scp.copy.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    scp.copy
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/smbclient.access.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    smbclient.access
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/smbclient.list.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    smbclient.list
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/ngrok.startup.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    ngrok.startup
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/ngrok.public_url.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    ngrok.public_url
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/net.ping.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    net.ping
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/net.traceroute.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    net.traceroute
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/net.nslookup.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    net.nslookup
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/net.dig.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    net.dig
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/net.whois.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    net.whois
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/net.arp.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    net.arp
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/net.route.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    net.route
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/net.ifconfig.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    net.ifconfig
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/dnsrecon.axfr.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    dnsrecon.axfr
-</button>
+                ✨ AI
+            </button>
         </div>
-    </div>
+    </header>
+    <main>
+        <div class="sidebar">
+            <div>
+                <h3>Home</h3>
+                <button type="submit" class="sidebar-submit" onclick="toggleSection('default')">Home</button>
+                <h3>extensions</h3>
+                <button type="submit" class="sidebar-submit" onclick="toggleSection('default')">㊊ Home</button>
+                <button type="submit" class="sidebar-submit" onclick="toggleSection('wfex_docs')">㊊ Handbook</button>
+                <button type="submit" class="sidebar-submit" onclick="toggleSection('wfex_toolkitty')">㊊ ToolKitty</button>
+                <button type="submit" class="sidebar-submit" onclick="toggleSection('haki')">㊊ Haki search</button>
+                <button type="submit" class="sidebar-submit" onclick="toggleSection('harpia_ai')">㊊ Harpia</button>
+                <button type="submit" class="sidebar-submit" onclick="toggleSection('settings')">㊊ Settings</button>
+                <h3>categories</h3>
 
-
-    <div class="category-group">
-        <button type="button" class="sidebar-category-btn" onclick="toggleCategory('cat_web')">WEB</button>
-        <div class="sidebar-category-menu" id="cat_web">
-            <button type="button" class="sidebar-submit"
-    hx-get="components/tools/web.download.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    web.download
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.get.simple.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.get.simple
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.get.with_header.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.get.with_header
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.get.to_file.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.get.to_file
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.post.raw.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.post.raw
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.post.content_type.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.post.content_type
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.post.file.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.post.file
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.post.multipart.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.post.multipart
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.put.raw.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.put.raw
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.delete.simple.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.delete.simple
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.patch.json.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.patch.json
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.auth.basic.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.auth.basic
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.auth.bearer.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.auth.bearer
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.head.simple.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.head.simple
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/chrome.headless.html.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    chrome.headless.html
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/chrome.headless.pdf.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    chrome.headless.pdf
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/chrome.headless.screenshot.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    chrome.headless.screenshot
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.put.json.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.put.json
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.delete.with_body.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.delete.with_body
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.request.cookie.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.request.cookie
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.request.follow_redirect.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.request.follow_redirect
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.request.timeout.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.request.timeout
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.request.save_headers.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.request.save_headers
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.request.custom_method.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.request.custom_method
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.request.user_agent.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.request.user_agent
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.request.insecure.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.request.insecure
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/curl.request.include_headers.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    curl.request.include_headers
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/whatweb.fingerprint.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    whatweb.fingerprint
-</button>
-        </div>
-    </div>
-
-
-    <div class="category-group">
-        <button type="button" class="sidebar-category-btn" onclick="toggleCategory('cat_security')">SECURITY</button>
-        <div class="sidebar-category-menu" id="cat_security">
-            <button type="button" class="sidebar-submit"
-    hx-get="components/tools/crack.keepass.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    crack.keepass
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/crack.luks1.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    crack.luks1
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/crack.luks2.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    crack.luks2
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/crack.pcap.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    crack.pcap
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/crack.zip.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    crack.zip
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/dos.longpw.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    dos.longpw
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/dos.get.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    dos.get
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/dos.post.json.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    dos.post.json
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/dos.header.bearer.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    dos.header.bearer
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/dos.header.xsession.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    dos.header.xsession
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/dos.post.bearer.json.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    dos.post.bearer.json
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/dos.post.xsession.json.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    dos.post.xsession.json
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/scanner.dns.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    scanner.dns
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/scanner.ip.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    scanner.ip
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/scanner.nmapper.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    scanner.nmapper
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/scanner.keyword.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    scanner.keyword
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/hydra.ssh.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    hydra.ssh
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/john.crack.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    john.crack
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/sqlmap.scan.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    sqlmap.scan
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/nikto.scan.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    nikto.scan
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/nuclei.scan.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    nuclei.scan
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/metasploit.module.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    metasploit.module
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/wpscan.scan.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    wpscan.scan
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/gobuster.dir.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    gobuster.dir
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/ffuf.dir.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    ffuf.dir
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/ffuf.params.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    ffuf.params
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/wafw00f.detect.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    wafw00f.detect
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/sslscan.audit.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    sslscan.audit
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/katana.crawl.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    katana.crawl
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/arjun.scan.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    arjun.scan
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/jwt.crack.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    jwt.crack
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/nmap.syn_scan.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    nmap.syn_scan
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/nmap.vuln_scripts.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    nmap.vuln_scripts
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/rustscan.fast.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    rustscan.fast
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/sublist3r.enum.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    sublist3r.enum
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/crackmapexec.smb.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    crackmapexec.smb
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/enum4linux.scan.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    enum4linux.scan
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/smbmap.shares.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    smbmap.shares
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/impacket.secretsdump.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    impacket.secretsdump
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/kerbrute.userenum.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    kerbrute.userenum
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/netcat.listener.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    netcat.listener
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/socat.tty_listener.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    socat.tty_listener
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/chisel.server.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    chisel.server
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/chisel.client.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    chisel.client
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/arpspoof.poison.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    arpspoof.poison
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/bettercap.mitm.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    bettercap.mitm
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/aircrack.deauth.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    aircrack.deauth
-</button>
-        </div>
-    </div>
-
-
-    <div class="category-group">
-        <button type="button" class="sidebar-category-btn" onclick="toggleCategory('cat_forensics')">FORENSICS</button>
-        <div class="sidebar-category-menu" id="cat_forensics">
-            <button type="button" class="sidebar-submit"
-    hx-get="components/tools/file.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    file
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/file.bin.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    file.bin
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/file.by.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    file.by
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/file.clean.meta.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    file.clean.meta
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/file.dec.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    file.dec
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/file.dump.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    file.dump
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/file.hex.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    file.hex
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/file.list.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    file.list
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/file.meta.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    file.meta
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/file.lmao.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    file.lmao
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/view.applogs.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    view.applogs
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/view.auditlog.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    view.auditlog
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/view.authlog.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    view.authlog
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/view.btmp.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    view.btmp
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/view.kernlog.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    view.kernlog
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/view.lastlog.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    view.lastlog
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/view.messages.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    view.messages
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/view.secure.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    view.secure
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/view.syslog.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    view.syslog
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/view.wtmp.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    view.wtmp
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/binwalk.extract.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    binwalk.extract
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/foremost.carve.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    foremost.carve
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/yara.scan_dir.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    yara.scan_dir
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/tshark.extract_http.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    tshark.extract_http
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/volatility.pslist.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    volatility.pslist
-</button>
-        </div>
-    </div>
-
-
-    <div class="category-group">
-        <button type="button" class="sidebar-category-btn" onclick="toggleCategory('cat_system')">SYSTEM</button>
-        <div class="sidebar-category-menu" id="cat_system">
-            <button type="button" class="sidebar-submit"
-    hx-get="components/tools/bash.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    bash
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/disk.dump.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    disk.dump
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/disk.recover.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    disk.recover
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/vm.create_disk.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    vm.create_disk
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/vm.run.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    vm.run
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/systemctl.start.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    systemctl.start
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/systemctl.stop.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    systemctl.stop
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/systemctl.enable.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    systemctl.enable
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/systemctl.status.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    systemctl.status
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/cron.add.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    cron.add
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/cron.list.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    cron.list
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/disk.usage.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    disk.usage
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/disk.du.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    disk.du
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/process.list.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    process.list
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/process.kill.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    process.kill
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/memory.usage.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    memory.usage
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/service.restart.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    service.restart
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/system.stats.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    system.stats
-</button>
-        </div>
-    </div>
-
-
-    <div class="category-group">
-        <button type="button" class="sidebar-category-btn" onclick="toggleCategory('cat_core')">CORE</button>
-        <div class="sidebar-category-menu" id="cat_core">
-            <button type="button" class="sidebar-submit"
-    hx-get="components/tools/native.cosmic.report.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    native.cosmic.report
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/native.cosmic.requests.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    native.cosmic.requests
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/native.cosmic.chrome.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    native.cosmic.chrome
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/native.cosmic.server.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    native.cosmic.server
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/server.llama.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    server.llama
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/wfex.scanner.keyword.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    wfex.scanner.keyword
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/wfex.scanner.dns.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    wfex.scanner.dns
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/wfex.scanner.ip.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    wfex.scanner.ip
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/wfex.scanner.nmapper.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    wfex.scanner.nmapper
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/wfex.server.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    wfex.server
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/wfex.server.harpia.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    wfex.server.harpia
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/wfex.server.default.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    wfex.server.default
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/wfex.server.minimal.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    wfex.server.minimal
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/wfex.build.web.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    wfex.build.web
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/wfex.gen.report.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    wfex.gen.report
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/wfex.config.model.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    wfex.config.model
-</button>
-        </div>
-    </div>
-
-
-    <div class="category-group">
-        <button type="button" class="sidebar-category-btn" onclick="toggleCategory('cat_containers')">CONTAINERS</button>
-        <div class="sidebar-category-menu" id="cat_containers">
-            <button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.stop.all.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.stop.all
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.remove.all.containers.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.remove.all.containers
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.remove.all.images.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.remove.all.images
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.reset.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.reset
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.install.script.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.install.script
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.user.addgroup.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.user.addgroup
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.newgrp.refresh.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.newgrp.refresh
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.compose.up.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.compose.up
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.compose.down.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.compose.down
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.logs.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.logs
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.exec.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.exec
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.network.create.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.network.create
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.volume.create.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.volume.create
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.build.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.build
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/docker.run.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    docker.run
-</button>
-        </div>
-    </div>
-
-
-    <div class="category-group">
-        <button type="button" class="sidebar-category-btn" onclick="toggleCategory('cat_firewall')">FIREWALL</button>
-        <div class="sidebar-category-menu" id="cat_firewall">
-            <button type="button" class="sidebar-submit"
-    hx-get="components/tools/firewall.drop.bigger.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    firewall.drop.bigger
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/firewall.drop.in.all.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    firewall.drop.in.all
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/firewall.drop.out.all.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    firewall.drop.out.all
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/firewall.flush.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    firewall.flush
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/firewall.allow.port.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    firewall.allow.port
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/firewall.deny.ip.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    firewall.deny.ip
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/firewall.allow.interface.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    firewall.allow.interface
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/firewall.save.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    firewall.save
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/firewall.restore.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    firewall.restore
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/firewall.list.rules.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    firewall.list.rules
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/firewall.drop.port.range.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    firewall.drop.port.range
-</button>
-        </div>
-    </div>
-
-
-    <div class="category-group">
-        <button type="button" class="sidebar-category-btn" onclick="toggleCategory('cat_database')">DATABASE</button>
-        <div class="sidebar-category-menu" id="cat_database">
-            <button type="button" class="sidebar-submit"
-    hx-get="components/tools/mysql.query.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    mysql.query
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/mysql.dump.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    mysql.dump
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/psql.query.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    psql.query
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/psql.dump.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    psql.dump
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/mongosh.query.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    mongosh.query
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/redis.cli.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    redis.cli
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/sqlite.query.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    sqlite.query
-</button>
-        </div>
-    </div>
-
-
-    <div class="category-group">
-        <button type="button" class="sidebar-category-btn" onclick="toggleCategory('cat_antivirus')">ANTIVIRUS</button>
-        <div class="sidebar-category-menu" id="cat_antivirus">
-            <button type="button" class="sidebar-submit"
-    hx-get="components/tools/clamav.clamscan.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    clamav.clamscan
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/clamav.clamdscan.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    clamav.clamdscan
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/clamav.freshclam.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    clamav.freshclam
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/clamav.sigtool.info.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    clamav.sigtool.info
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/clamav.sigtool.hex.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    clamav.sigtool.hex
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/clamav.sigtool.unpack.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    clamav.sigtool.unpack
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/clamav.clamconf.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    clamav.clamconf
-</button>
-        </div>
-    </div>
-
-
-    <div class="category-group">
-        <button type="button" class="sidebar-category-btn" onclick="toggleCategory('cat_cleanup')">CLEANUP</button>
-        <div class="sidebar-category-menu" id="cat_cleanup">
-            <button type="button" class="sidebar-submit"
-    hx-get="components/tools/fhide.embed.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    fhide.embed
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/fhide.extract.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    fhide.extract
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/fhide.info.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    fhide.info
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/nuke.file.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    nuke.file
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/nuke.hd.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    nuke.hd
-</button>
-<button type="button" class="sidebar-submit"
-    hx-get="components/tools/nuke.logs.html"
-    hx-target="#dynamic_tool_container"
-    hx-swap="innerHTML"
-    onclick="openDynamicTool()">
-    nuke.logs
-</button>
-        </div>
-    </div>
-
-</div>
-            </div>
-            <div class="container"><input type="hidden" id="ztoken" name="ztoken" value="b7a5f1f46944d5cc438646c547e20b177257608b5dfff41d7c5f063a6ea092fe">
-                <section class="content-sec content-sec-visible" id="default">
-    <div class="home-dashboard">
-        <header class="sec-header home-header">
-            <div class="home-header-left">
-                <span class="home-title">⛩️ System Monitor Dashboard</span>
-                <span id="home-live-badge" class="home-live-badge">● LIVE</span>
-            </div>
-            <div class="home-refresh-bar">
-                <label for="home-interval-select" class="home-refresh-label">Auto-Refresh:</label>
-                <select id="home-interval-select" class="home-select" onchange="setHomeRefreshInterval(this.value)">
-                    <option value="0">⏸️ Pause</option>
-                    <option value="2">⚡ 2s</option>
-                    <option value="5" selected>⏱️ 5s</option>
-                    <option value="10">🕰️ 10s</option>
-                    <option value="30">⏳ 30s</option>
-                </select>
-                <button type="button" class="btn-downloader home-refresh-btn" onclick="fetchHomeStats()">🔄 Refresh</button>
-                <span id="home-countdown" class="home-countdown">(5s)</span>
-            </div>
-        </header>
-
-        <div class="dashboard-grid">
-            <div class="dash-card">
-                <h4 class="dash-card-title">
-                    <span>🖥️ Host Overview</span>
-                    <span id="dash-os-arch" class="dash-muted-sm">Linux</span>
-                </h4>
-                <div class="dash-body">
-                    <div><strong>Hostname:</strong> <span id="dash-hostname" class="dash-accent">--</span></div>
-                    <div><strong>Kernel:</strong> <span id="dash-kernel">--</span></div>
-                    <div><strong>Uptime:</strong> <span id="dash-uptime" class="dash-accent">--</span></div>
-                    <div><strong>Load Average:</strong> <span id="dash-loadavg">1m: -- | 5m: -- | 15m: --</span></div>
+                <div class="category-group">
+                    <button type="button" class="sidebar-category-btn"
+                        onclick="toggleCategory('cat_network')">NETWORK</button>
+                    <div class="sidebar-category-menu" id="cat_network">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/mac.spoof.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            mac.spoof
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/mac.reset.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            mac.reset
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/mac.define.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            mac.define
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/blue.enable.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            blue.enable
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/blue.list.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            blue.list
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/capture.all.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            capture.all
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/capture.all.from_ip.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            capture.all.from_ip
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/capture.one.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            capture.one
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/capture.one.from_ip.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            capture.one.from_ip
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/ftp.connect.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            ftp.connect
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/map.dns.dirs.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            map.dns.dirs
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/map.dns.subdomain.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            map.dns.subdomain
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/map.local.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            map.local
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/map.myip.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            map.myip
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/scp.copy.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            scp.copy
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/smbclient.access.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            smbclient.access
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/smbclient.list.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            smbclient.list
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/ngrok.startup.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            ngrok.startup
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/ngrok.public_url.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            ngrok.public_url
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/net.ping.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            net.ping
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/net.traceroute.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            net.traceroute
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/net.nslookup.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            net.nslookup
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/net.dig.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            net.dig
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/net.whois.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            net.whois
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/net.arp.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            net.arp
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/net.route.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            net.route
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/net.ifconfig.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            net.ifconfig
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/dnsrecon.axfr.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            dnsrecon.axfr
+                        </button>
+                    </div>
                 </div>
-            </div>
 
-            <div class="dash-card">
-                <h4 class="dash-card-title">
-                    <span>⚡ CPU Utilization</span>
-                    <span id="dash-cpu-percent" class="dash-metric">0%</span>
-                </h4>
-                <div class="dash-body-compact">
-                    <span id="dash-cpu-model" class="dash-ellipsis">Loading...</span>
-                    <span id="dash-cpu-cores" class="dash-muted">-- Cores</span>
-                </div>
-                <div class="dash-progress-track">
-                    <div id="dash-cpu-bar" class="dash-progress-bar"></div>
-                </div>
-            </div>
 
-            <div class="dash-card">
-                <h4 class="dash-card-title">
-                    <span>🧠 Memory & Swap</span>
-                    <span id="dash-mem-percent" class="dash-metric">0%</span>
-                </h4>
-                <div class="dash-body-row">
-                    <span>RAM: <span id="dash-mem-used">0 GB</span> / <span id="dash-mem-total">0 GB</span></span>
-                    <span class="dash-muted">Avail: <span id="dash-mem-avail">0 GB</span></span>
+                <div class="category-group">
+                    <button type="button" class="sidebar-category-btn" onclick="toggleCategory('cat_web')">WEB</button>
+                    <div class="sidebar-category-menu" id="cat_web">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/web.download.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            web.download
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.get.simple.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.get.simple
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.get.with_header.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.get.with_header
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.get.to_file.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.get.to_file
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.post.raw.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.post.raw
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/curl.post.content_type.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.post.content_type
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.post.file.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.post.file
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.post.multipart.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.post.multipart
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.put.raw.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.put.raw
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.delete.simple.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.delete.simple
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.patch.json.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.patch.json
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.auth.basic.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.auth.basic
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.auth.bearer.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.auth.bearer
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.head.simple.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.head.simple
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/chrome.headless.html.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            chrome.headless.html
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/chrome.headless.pdf.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            chrome.headless.pdf
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/chrome.headless.screenshot.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            chrome.headless.screenshot
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.put.json.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.put.json
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/curl.delete.with_body.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.delete.with_body
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.request.cookie.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.request.cookie
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/curl.request.follow_redirect.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.request.follow_redirect
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.request.timeout.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.request.timeout
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/curl.request.save_headers.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.request.save_headers
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/curl.request.custom_method.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.request.custom_method
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/curl.request.user_agent.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.request.user_agent
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/curl.request.insecure.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.request.insecure
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/curl.request.include_headers.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            curl.request.include_headers
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/whatweb.fingerprint.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            whatweb.fingerprint
+                        </button>
+                    </div>
                 </div>
-                <div class="dash-progress-track">
-                    <div id="dash-mem-bar" class="dash-progress-bar"></div>
-                </div>
-                <div class="dash-swap-row">
-                    <span>Swap: <span id="dash-swap-used">0 GB</span> / <span id="dash-swap-total">0 GB</span></span>
-                    <span id="dash-swap-percent">0%</span>
-                </div>
-            </div>
 
-            <div class="dash-card">
-                <h4 class="dash-card-title">🎮 GPU Hardware</h4>
-                <div id="dash-gpu-content" class="dash-body">
-                    <span class="dash-muted">Scanning graphics controllers...</span>
+
+                <div class="category-group">
+                    <button type="button" class="sidebar-category-btn"
+                        onclick="toggleCategory('cat_security')">SECURITY</button>
+                    <div class="sidebar-category-menu" id="cat_security">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/crack.keepass.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            crack.keepass
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/crack.luks1.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            crack.luks1
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/crack.luks2.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            crack.luks2
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/crack.pcap.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            crack.pcap
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/crack.zip.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            crack.zip
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/dos.longpw.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            dos.longpw
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/dos.get.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            dos.get
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/dos.post.json.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            dos.post.json
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/dos.header.bearer.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            dos.header.bearer
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/dos.header.xsession.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            dos.header.xsession
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/dos.post.bearer.json.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            dos.post.bearer.json
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/dos.post.xsession.json.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            dos.post.xsession.json
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/scanner.dns.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            scanner.dns
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/scanner.ip.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            scanner.ip
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/scanner.nmapper.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            scanner.nmapper
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/scanner.keyword.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            scanner.keyword
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/hydra.ssh.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            hydra.ssh
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/john.crack.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            john.crack
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/sqlmap.scan.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            sqlmap.scan
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/nikto.scan.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            nikto.scan
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/nuclei.scan.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            nuclei.scan
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/metasploit.module.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            metasploit.module
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/wpscan.scan.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            wpscan.scan
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/gobuster.dir.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            gobuster.dir
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/ffuf.dir.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            ffuf.dir
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/ffuf.params.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            ffuf.params
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/wafw00f.detect.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            wafw00f.detect
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/sslscan.audit.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            sslscan.audit
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/katana.crawl.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            katana.crawl
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/arjun.scan.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            arjun.scan
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/jwt.crack.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            jwt.crack
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/nmap.syn_scan.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            nmap.syn_scan
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/nmap.vuln_scripts.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            nmap.vuln_scripts
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/rustscan.fast.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            rustscan.fast
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/sublist3r.enum.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            sublist3r.enum
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/crackmapexec.smb.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            crackmapexec.smb
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/enum4linux.scan.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            enum4linux.scan
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/smbmap.shares.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            smbmap.shares
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/impacket.secretsdump.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            impacket.secretsdump
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/kerbrute.userenum.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            kerbrute.userenum
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/netcat.listener.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            netcat.listener
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/socat.tty_listener.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            socat.tty_listener
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/chisel.server.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            chisel.server
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/chisel.client.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            chisel.client
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/arpspoof.poison.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            arpspoof.poison
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/bettercap.mitm.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            bettercap.mitm
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/aircrack.deauth.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            aircrack.deauth
+                        </button>
+                    </div>
                 </div>
+
+
+                <div class="category-group">
+                    <button type="button" class="sidebar-category-btn"
+                        onclick="toggleCategory('cat_forensics')">FORENSICS</button>
+                    <div class="sidebar-category-menu" id="cat_forensics">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/file.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            file
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/file.bin.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            file.bin
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/file.by.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            file.by
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/file.clean.meta.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            file.clean.meta
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/file.dec.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            file.dec
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/file.dump.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            file.dump
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/file.hex.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            file.hex
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/file.list.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            file.list
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/file.meta.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            file.meta
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/file.lmao.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            file.lmao
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/view.applogs.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            view.applogs
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/view.auditlog.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            view.auditlog
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/view.authlog.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            view.authlog
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/view.btmp.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            view.btmp
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/view.kernlog.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            view.kernlog
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/view.lastlog.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            view.lastlog
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/view.messages.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            view.messages
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/view.secure.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            view.secure
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/view.syslog.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            view.syslog
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/view.wtmp.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            view.wtmp
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/binwalk.extract.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            binwalk.extract
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/foremost.carve.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            foremost.carve
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/yara.scan_dir.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            yara.scan_dir
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/tshark.extract_http.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            tshark.extract_http
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/volatility.pslist.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            volatility.pslist
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="category-group">
+                    <button type="button" class="sidebar-category-btn"
+                        onclick="toggleCategory('cat_system')">SYSTEM</button>
+                    <div class="sidebar-category-menu" id="cat_system">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/bash.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            bash
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/disk.dump.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            disk.dump
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/disk.recover.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            disk.recover
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/vm.create_disk.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            vm.create_disk
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/vm.run.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            vm.run
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/systemctl.start.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            systemctl.start
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/systemctl.stop.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            systemctl.stop
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/systemctl.enable.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            systemctl.enable
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/systemctl.status.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            systemctl.status
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/cron.add.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            cron.add
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/cron.list.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            cron.list
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/disk.usage.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            disk.usage
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/disk.du.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            disk.du
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/process.list.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            process.list
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/process.kill.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            process.kill
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/memory.usage.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            memory.usage
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/service.restart.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            service.restart
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/system.stats.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            system.stats
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="category-group">
+                    <button type="button" class="sidebar-category-btn"
+                        onclick="toggleCategory('cat_core')">CORE</button>
+                    <div class="sidebar-category-menu" id="cat_core">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/native.cosmic.report.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            native.cosmic.report
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/native.cosmic.requests.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            native.cosmic.requests
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/native.cosmic.chrome.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            native.cosmic.chrome
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/native.cosmic.server.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            native.cosmic.server
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/server.llama.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            server.llama
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/wfex.scanner.keyword.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            wfex.scanner.keyword
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/wfex.scanner.dns.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            wfex.scanner.dns
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/wfex.scanner.ip.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            wfex.scanner.ip
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/wfex.scanner.nmapper.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            wfex.scanner.nmapper
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/wfex.server.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            wfex.server
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/wfex.server.harpia.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            wfex.server.harpia
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/wfex.server.default.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            wfex.server.default
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/wfex.server.minimal.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            wfex.server.minimal
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/wfex.build.web.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            wfex.build.web
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/wfex.gen.report.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            wfex.gen.report
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/wfex.config.model.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            wfex.config.model
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="category-group">
+                    <button type="button" class="sidebar-category-btn"
+                        onclick="toggleCategory('cat_containers')">CONTAINERS</button>
+                    <div class="sidebar-category-menu" id="cat_containers">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.stop.all.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.stop.all
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/docker.remove.all.containers.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.remove.all.containers
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/docker.remove.all.images.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.remove.all.images
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.reset.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.reset
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/docker.install.script.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.install.script
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.user.addgroup.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.user.addgroup
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/docker.newgrp.refresh.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.newgrp.refresh
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.compose.up.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.compose.up
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.compose.down.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.compose.down
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.logs.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.logs
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.exec.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.exec
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/docker.network.create.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.network.create
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.volume.create.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.volume.create
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.build.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.build
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.run.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            docker.run
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="category-group">
+                    <button type="button" class="sidebar-category-btn"
+                        onclick="toggleCategory('cat_firewall')">FIREWALL</button>
+                    <div class="sidebar-category-menu" id="cat_firewall">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/firewall.drop.bigger.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            firewall.drop.bigger
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/firewall.drop.in.all.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            firewall.drop.in.all
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/firewall.drop.out.all.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            firewall.drop.out.all
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/firewall.flush.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            firewall.flush
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/firewall.allow.port.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            firewall.allow.port
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/firewall.deny.ip.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            firewall.deny.ip
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/firewall.allow.interface.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            firewall.allow.interface
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/firewall.save.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            firewall.save
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/firewall.restore.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            firewall.restore
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/firewall.list.rules.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            firewall.list.rules
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/firewall.drop.port.range.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            firewall.drop.port.range
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="category-group">
+                    <button type="button" class="sidebar-category-btn"
+                        onclick="toggleCategory('cat_database')">DATABASE</button>
+                    <div class="sidebar-category-menu" id="cat_database">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/mysql.query.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            mysql.query
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/mysql.dump.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            mysql.dump
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/psql.query.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            psql.query
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/psql.dump.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            psql.dump
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/mongosh.query.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            mongosh.query
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/redis.cli.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            redis.cli
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/sqlite.query.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            sqlite.query
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="category-group">
+                    <button type="button" class="sidebar-category-btn"
+                        onclick="toggleCategory('cat_antivirus')">ANTIVIRUS</button>
+                    <div class="sidebar-category-menu" id="cat_antivirus">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/clamav.clamscan.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            clamav.clamscan
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/clamav.clamdscan.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            clamav.clamdscan
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/clamav.freshclam.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            clamav.freshclam
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/clamav.sigtool.info.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            clamav.sigtool.info
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/clamav.sigtool.hex.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            clamav.sigtool.hex
+                        </button>
+                        <button type="button" class="sidebar-submit"
+                            hx-get="components/tools/clamav.sigtool.unpack.html" hx-target="#dynamic_tool_container"
+                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                            clamav.sigtool.unpack
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/clamav.clamconf.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            clamav.clamconf
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="category-group">
+                    <button type="button" class="sidebar-category-btn"
+                        onclick="toggleCategory('cat_cleanup')">CLEANUP</button>
+                    <div class="sidebar-category-menu" id="cat_cleanup">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/fhide.embed.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            fhide.embed
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/fhide.extract.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            fhide.extract
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/fhide.info.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            fhide.info
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/nuke.file.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            nuke.file
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/nuke.hd.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            nuke.hd
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/nuke.logs.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            nuke.logs
+                        </button>
+                    </div>
+                </div>
+
             </div>
         </div>
+        <div class="container"><input type="hidden" id="ztoken" name="ztoken"
+                value="b7a5f1f46944d5cc438646c547e20b177257608b5dfff41d7c5f063a6ea092fe">
+            <section class="content-sec content-sec-visible" id="default">
+                <div class="home-dashboard">
+                    <header class="sec-header home-header">
+                        <div class="home-header-left">
+                            <span class="home-title">⛩️ System Monitor Dashboard</span>
+                            <span id="home-live-badge" class="home-live-badge">● LIVE</span>
+                        </div>
+                        <div class="home-refresh-bar">
+                            <label for="home-interval-select" class="home-refresh-label">Auto-Refresh:</label>
+                            <select id="home-interval-select" class="home-select"
+                                onchange="setHomeRefreshInterval(this.value)">
+                                <option value="0">⏸️ Pause</option>
+                                <option value="2">⚡ 2s</option>
+                                <option value="5" selected>⏱️ 5s</option>
+                                <option value="10">🕰️ 10s</option>
+                                <option value="30">⏳ 30s</option>
+                            </select>
+                            <button type="button" class="btn-downloader home-refresh-btn" onclick="fetchHomeStats()">🔄
+                                Refresh</button>
+                            <span id="home-countdown" class="home-countdown">(5s)</span>
+                        </div>
+                    </header>
 
-        <div class="dashboard-grid">
-            <div class="dash-card">
-                <h4 class="dash-card-title">
-                    <span>🖥️ Libvirt VMs</span>
-                    <span id="dash-vms-count" class="dash-count">0 running</span>
-                </h4>
-                <div id="dash-vms-list" class="dash-list">
-                    <span class="dash-muted">No virtual machines found</span>
+                    <div class="dashboard-grid">
+                        <div class="dash-card">
+                            <h4 class="dash-card-title">
+                                <span>🖥️ Host Overview</span>
+                                <span id="dash-os-arch" class="dash-muted-sm">Linux</span>
+                            </h4>
+                            <div class="dash-body">
+                                <div><strong>Hostname:</strong> <span id="dash-hostname" class="dash-accent">--</span>
+                                </div>
+                                <div><strong>Kernel:</strong> <span id="dash-kernel">--</span></div>
+                                <div><strong>Uptime:</strong> <span id="dash-uptime" class="dash-accent">--</span></div>
+                                <div><strong>Load Average:</strong> <span id="dash-loadavg">1m: -- | 5m: -- | 15m:
+                                        --</span></div>
+                            </div>
+                        </div>
+
+                        <div class="dash-card">
+                            <h4 class="dash-card-title">
+                                <span>⚡ CPU Utilization</span>
+                                <span id="dash-cpu-percent" class="dash-metric">0%</span>
+                            </h4>
+                            <div class="dash-body-compact">
+                                <span id="dash-cpu-model" class="dash-ellipsis">Loading...</span>
+                                <span id="dash-cpu-cores" class="dash-muted">-- Cores</span>
+                            </div>
+                            <div class="dash-progress-track">
+                                <div id="dash-cpu-bar" class="dash-progress-bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="dash-card">
+                            <h4 class="dash-card-title">
+                                <span>🧠 Memory & Swap</span>
+                                <span id="dash-mem-percent" class="dash-metric">0%</span>
+                            </h4>
+                            <div class="dash-body-row">
+                                <span>RAM: <span id="dash-mem-used">0 GB</span> / <span id="dash-mem-total">0
+                                        GB</span></span>
+                                <span class="dash-muted">Avail: <span id="dash-mem-avail">0 GB</span></span>
+                            </div>
+                            <div class="dash-progress-track">
+                                <div id="dash-mem-bar" class="dash-progress-bar"></div>
+                            </div>
+                            <div class="dash-swap-row">
+                                <span>Swap: <span id="dash-swap-used">0 GB</span> / <span id="dash-swap-total">0
+                                        GB</span></span>
+                                <span id="dash-swap-percent">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="dash-card">
+                            <h4 class="dash-card-title">🎮 GPU Hardware</h4>
+                            <div id="dash-gpu-content" class="dash-body">
+                                <span class="dash-muted">Scanning graphics controllers...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dash-card">
+                            <h4 class="dash-card-title">
+                                <span>🖥️ Libvirt VMs</span>
+                                <span id="dash-vms-count" class="dash-count">0 running</span>
+                            </h4>
+                            <div id="dash-vms-list" class="dash-list">
+                                <span class="dash-muted">No virtual machines found</span>
+                            </div>
+                        </div>
+
+                        <div class="dash-card">
+                            <h4 class="dash-card-title">
+                                <span>🐳 Docker Containers</span>
+                                <span id="dash-containers-count" class="dash-count">0 running</span>
+                            </h4>
+                            <div id="dash-containers-list" class="dash-list">
+                                <span class="dash-muted">No active containers</span>
+                            </div>
+                        </div>
+
+                        <div class="dash-card">
+                            <h4 class="dash-card-title">📡 Network Interfaces</h4>
+                            <div id="dash-network-list" class="dash-list">
+                                <span class="dash-muted">Loading network traffic...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-card dash-card-full">
+                        <h4 class="dash-card-title">
+                            <span>🔥 Active Processes (HTOP)</span>
+                            <span class="dash-muted-sm">Top CPU & Memory Consumers</span>
+                        </h4>
+                        <div class="dash-table-wrap">
+                            <table class="dash-table">
+                                <thead>
+                                    <tr>
+                                        <th>PID</th>
+                                        <th>USER</th>
+                                        <th>CPU%</th>
+                                        <th>MEM%</th>
+                                        <th>COMMAND</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dash-process-tbody">
+                                    <tr>
+                                        <td colspan="5" class="dash-table-empty">Loading processes...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="dash-card">
-                <h4 class="dash-card-title">
-                    <span>🐳 Docker Containers</span>
-                    <span id="dash-containers-count" class="dash-count">0 running</span>
-                </h4>
-                <div id="dash-containers-list" class="dash-list">
-                    <span class="dash-muted">No active containers</span>
-                </div>
-            </div>
+                <!-- Dashboard Auto-Refresh & Fetch Logic -->
+                <script>
+                    let homeRefreshIntervalSeconds = 5;
+                    let homeTimerRemaining = 5;
+                    let homeIntervalHandle = null;
+                    let homeCountdownHandle = null;
 
-            <div class="dash-card">
-                <h4 class="dash-card-title">📡 Network Interfaces</h4>
-                <div id="dash-network-list" class="dash-list">
-                    <span class="dash-muted">Loading network traffic...</span>
-                </div>
-            </div>
-        </div>
+                    function fetchHomeStats() {
+                        const liveBadge = document.getElementById('home-live-badge');
+                        if (liveBadge) liveBadge.style.opacity = '0.5';
 
-        <div class="dash-card dash-card-full">
-            <h4 class="dash-card-title">
-                <span>🔥 Active Processes (HTOP)</span>
-                <span class="dash-muted-sm">Top CPU & Memory Consumers</span>
-            </h4>
-            <div class="dash-table-wrap">
-                <table class="dash-table">
-                    <thead>
-                        <tr>
-                            <th>PID</th>
-                            <th>USER</th>
-                            <th>CPU%</th>
-                            <th>MEM%</th>
-                            <th>COMMAND</th>
-                        </tr>
-                    </thead>
-                    <tbody id="dash-process-tbody">
-                        <tr>
-                            <td colspan="5" class="dash-table-empty">Loading processes...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
+                        fetch('/api/system/stats')
+                            .then(res => {
+                                if (!res.ok) throw new Error('HTTP ' + res.status);
+                                return res.json();
+                            })
+                            .then(data => {
+                                renderDashboard(data);
+                                if (liveBadge) liveBadge.style.opacity = '1';
+                            })
+                            .catch(err => {
+                                console.warn('[Home Dashboard] Direct /api/system/stats failed, fallback to /api/exec:', err);
+                                // Fallback to /api/exec
+                                const ztoken = (document.getElementById('ztoken') || {}).value || '';
+                                const formData = new URLSearchParams();
+                                formData.append('EZECsystem_stats', 'system.stats');
+                                formData.append('json', 'true');
+                                formData.append('ztoken', ztoken);
 
-    <!-- Dashboard Auto-Refresh & Fetch Logic -->
-    <script>
-        let homeRefreshIntervalSeconds = 5;
-        let homeTimerRemaining = 5;
-        let homeIntervalHandle = null;
-        let homeCountdownHandle = null;
+                                fetch('/api/exec', {
+                                    method: 'POST',
+                                    body: formData
+                                })
+                                    .then(r => r.json())
+                                    .then(data => {
+                                        renderDashboard(data);
+                                        if (liveBadge) liveBadge.style.opacity = '1';
+                                    })
+                                    .catch(e => console.error('[Home Dashboard] Failed to load stats:', e));
+                            });
+                    }
 
-        function fetchHomeStats() {
-            const liveBadge = document.getElementById('home-live-badge');
-            if (liveBadge) liveBadge.style.opacity = '0.5';
+                    function renderDashboard(data) {
+                        if (!data) return;
 
-            fetch('/api/system/stats')
-                .then(res => {
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    return res.json();
-                })
-                .then(data => {
-                    renderDashboard(data);
-                    if (liveBadge) liveBadge.style.opacity = '1';
-                })
-                .catch(err => {
-                    console.warn('[Home Dashboard] Direct /api/system/stats failed, fallback to /api/exec:', err);
-                    // Fallback to /api/exec
-                    const ztoken = (document.getElementById('ztoken') || {}).value || '';
-                    const formData = new URLSearchParams();
-                    formData.append('EZECsystem_stats', 'system.stats');
-                    formData.append('json', 'true');
-                    formData.append('ztoken', ztoken);
+                        // 1. Host Overview
+                        if (data.os) {
+                            document.getElementById('dash-hostname').textContent = data.os.hostname || '--';
+                            document.getElementById('dash-kernel').textContent = `${data.os.system} ${data.os.kernel}`;
+                            document.getElementById('dash-os-arch').textContent = data.os.arch || '';
+                        }
+                        if (data.uptime) {
+                            document.getElementById('dash-uptime').textContent = data.uptime.formatted || '--';
+                        }
+                        if (data.cpu && data.cpu.loadavg) {
+                            const l = data.cpu.loadavg;
+                            document.getElementById('dash-loadavg').textContent = `1m: ${l['1m']} | 5m: ${l['5m']} | 15m: ${l['15m']}`;
+                        }
 
-                    fetch('/api/exec', {
-                        method: 'POST',
-                        body: formData
-                    })
-                    .then(r => r.json())
-                    .then(data => {
-                        renderDashboard(data);
-                        if (liveBadge) liveBadge.style.opacity = '1';
-                    })
-                    .catch(e => console.error('[Home Dashboard] Failed to load stats:', e));
-                });
-        }
+                        // 2. CPU
+                        if (data.cpu) {
+                            document.getElementById('dash-cpu-model').textContent = data.cpu.model || 'Generic CPU';
+                            document.getElementById('dash-cpu-cores').textContent = `${data.cpu.cores} Physical/Logical Cores`;
+                            const cpuUsage = data.cpu.usage_percent || 0;
+                            document.getElementById('dash-cpu-percent').textContent = `${cpuUsage}%`;
+                            const cpuBar = document.getElementById('dash-cpu-bar');
+                            if (cpuBar) {
+                                cpuBar.style.width = `${Math.min(100, cpuUsage)}%`;
+                                cpuBar.style.background = cpuUsage > 80 ? 'red' : (cpuUsage > 50 ? 'yellow' : 'linear-gradient(90deg, #00c850, var(--ancient))');
+                            }
+                        }
 
-        function renderDashboard(data) {
-            if (!data) return;
+                        // 3. Memory
+                        if (data.memory) {
+                            const mem = data.memory;
+                            document.getElementById('dash-mem-percent').textContent = `${mem.percent_used || 0}%`;
+                            document.getElementById('dash-mem-used').textContent = `${mem.used_gb || 0} GB`;
+                            document.getElementById('dash-mem-total').textContent = `${mem.total_gb || 0} GB`;
+                            document.getElementById('dash-mem-avail').textContent = `${mem.available_gb || 0} GB`;
+                            const memBar = document.getElementById('dash-mem-bar');
+                            if (memBar) {
+                                memBar.style.width = `${Math.min(100, mem.percent_used || 0)}%`;
+                            }
+                            document.getElementById('dash-swap-used').textContent = `${mem.swap_used_gb || 0} GB`;
+                            document.getElementById('dash-swap-total').textContent = `${mem.swap_total_gb || 0} GB`;
+                            document.getElementById('dash-swap-percent').textContent = `${mem.swap_percent_used || 0}%`;
+                        }
 
-            // 1. Host Overview
-            if (data.os) {
-                document.getElementById('dash-hostname').textContent = data.os.hostname || '--';
-                document.getElementById('dash-kernel').textContent = `${data.os.system} ${data.os.kernel}`;
-                document.getElementById('dash-os-arch').textContent = data.os.arch || '';
-            }
-            if (data.uptime) {
-                document.getElementById('dash-uptime').textContent = data.uptime.formatted || '--';
-            }
-            if (data.cpu && data.cpu.loadavg) {
-                const l = data.cpu.loadavg;
-                document.getElementById('dash-loadavg').textContent = `1m: ${l['1m']} | 5m: ${l['5m']} | 15m: ${l['15m']}`;
-            }
-
-            // 2. CPU
-            if (data.cpu) {
-                document.getElementById('dash-cpu-model').textContent = data.cpu.model || 'Generic CPU';
-                document.getElementById('dash-cpu-cores').textContent = `${data.cpu.cores} Physical/Logical Cores`;
-                const cpuUsage = data.cpu.usage_percent || 0;
-                document.getElementById('dash-cpu-percent').textContent = `${cpuUsage}%`;
-                const cpuBar = document.getElementById('dash-cpu-bar');
-                if (cpuBar) {
-                    cpuBar.style.width = `${Math.min(100, cpuUsage)}%`;
-                    cpuBar.style.background = cpuUsage > 80 ? 'red' : (cpuUsage > 50 ? 'yellow' : 'linear-gradient(90deg, #00c850, var(--ancient))');
-                }
-            }
-
-            // 3. Memory
-            if (data.memory) {
-                const mem = data.memory;
-                document.getElementById('dash-mem-percent').textContent = `${mem.percent_used || 0}%`;
-                document.getElementById('dash-mem-used').textContent = `${mem.used_gb || 0} GB`;
-                document.getElementById('dash-mem-total').textContent = `${mem.total_gb || 0} GB`;
-                document.getElementById('dash-mem-avail').textContent = `${mem.available_gb || 0} GB`;
-                const memBar = document.getElementById('dash-mem-bar');
-                if (memBar) {
-                    memBar.style.width = `${Math.min(100, mem.percent_used || 0)}%`;
-                }
-                document.getElementById('dash-swap-used').textContent = `${mem.swap_used_gb || 0} GB`;
-                document.getElementById('dash-swap-total').textContent = `${mem.swap_total_gb || 0} GB`;
-                document.getElementById('dash-swap-percent').textContent = `${mem.swap_percent_used || 0}%`;
-            }
-
-            const gpuContainer = document.getElementById('dash-gpu-content');
-            if (gpuContainer && data.gpu) {
-                if (data.gpu.length === 0) {
-                    gpuContainer.innerHTML = '<span class="dash-muted">No dedicated GPU detected.</span>';
-                } else {
-                    gpuContainer.innerHTML = data.gpu.map(g => `
+                        const gpuContainer = document.getElementById('dash-gpu-content');
+                        if (gpuContainer && data.gpu) {
+                            if (data.gpu.length === 0) {
+                                gpuContainer.innerHTML = '<span class="dash-muted">No dedicated GPU detected.</span>';
+                            } else {
+                                gpuContainer.innerHTML = data.gpu.map(g => `
                         <div class="dash-gpu-item">
                             <strong>🎮 ${g.name}</strong>
                             ${g.vram_total_mb ? `<div class="dash-gpu-meta">VRAM: ${g.vram_used_mb}MB / ${g.vram_total_mb}MB (${g.utilization_percent || 0}%) | Temp: ${g.temp_c}°C</div>` : ''}
                         </div>
                     `).join('');
-                }
-            }
+                            }
+                        }
 
-            const vmContainer = document.getElementById('dash-vms-list');
-            if (vmContainer && data.vms) {
-                document.getElementById('dash-vms-count').textContent = `${data.vms.running || 0} running / ${data.vms.total || 0} total`;
-                if (!data.vms.items || data.vms.items.length === 0) {
-                    vmContainer.innerHTML = '<span class="dash-muted">No libvirt virtual machines.</span>';
-                } else {
-                    vmContainer.innerHTML = data.vms.items.map(v => `
+                        const vmContainer = document.getElementById('dash-vms-list');
+                        if (vmContainer && data.vms) {
+                            document.getElementById('dash-vms-count').textContent = `${data.vms.running || 0} running / ${data.vms.total || 0} total`;
+                            if (!data.vms.items || data.vms.items.length === 0) {
+                                vmContainer.innerHTML = '<span class="dash-muted">No libvirt virtual machines.</span>';
+                            } else {
+                                vmContainer.innerHTML = data.vms.items.map(v => `
                         <div class="dash-list-row">
                             <span>${v.name}</span>
                             <span class="${v.running ? 'dash-status-running' : 'dash-status-stopped'}">[${v.state}]</span>
                         </div>
                     `).join('');
-                }
-            }
+                            }
+                        }
 
-            const ctContainer = document.getElementById('dash-containers-list');
-            if (ctContainer && data.containers) {
-                document.getElementById('dash-containers-count').textContent = `${data.containers.running || 0} running / ${data.containers.total || 0} total`;
-                if (!data.containers.items || data.containers.items.length === 0) {
-                    ctContainer.innerHTML = '<span class="dash-muted">No Docker containers found.</span>';
-                } else {
-                    ctContainer.innerHTML = data.containers.items.map(c => `
+                        const ctContainer = document.getElementById('dash-containers-list');
+                        if (ctContainer && data.containers) {
+                            document.getElementById('dash-containers-count').textContent = `${data.containers.running || 0} running / ${data.containers.total || 0} total`;
+                            if (!data.containers.items || data.containers.items.length === 0) {
+                                ctContainer.innerHTML = '<span class="dash-muted">No Docker containers found.</span>';
+                            } else {
+                                ctContainer.innerHTML = data.containers.items.map(c => `
                         <div class="dash-list-row">
                             <span title="${c.image}">${c.name || c.id}</span>
                             <span class="${c.running ? 'dash-status-running' : 'dash-status-stopped'}">[${c.status}]</span>
                         </div>
                     `).join('');
-                }
-            }
+                            }
+                        }
 
-            const netContainer = document.getElementById('dash-network-list');
-            if (netContainer && data.network) {
-                netContainer.innerHTML = data.network.map(n => `
+                        const netContainer = document.getElementById('dash-network-list');
+                        if (netContainer && data.network) {
+                            netContainer.innerHTML = data.network.map(n => `
                     <div class="dash-list-row">
                         <strong>📡 ${n.interface}</strong>
                         <span class="dash-gpu-meta">RX: ${n.rx_mb} MB | TX: ${n.tx_mb} MB</span>
                     </div>
                 `).join('');
-            }
+                        }
 
-            const procTbody = document.getElementById('dash-process-tbody');
-            if (procTbody && data.processes) {
-                if (data.processes.length === 0) {
-                    procTbody.innerHTML = '<tr><td colspan="5" class="dash-table-empty">No active processes reported</td></tr>';
-                } else {
-                    procTbody.innerHTML = data.processes.map(p => `
+                        const procTbody = document.getElementById('dash-process-tbody');
+                        if (procTbody && data.processes) {
+                            if (data.processes.length === 0) {
+                                procTbody.innerHTML = '<tr><td colspan="5" class="dash-table-empty">No active processes reported</td></tr>';
+                            } else {
+                                procTbody.innerHTML = data.processes.map(p => `
                         <tr>
                             <td class="dash-pid">${p.pid}</td>
                             <td class="dash-user">${p.user}</td>
@@ -1867,176 +1280,191 @@
                             <td class="dash-cmd" title="${p.command}">${p.command}</td>
                         </tr>
                     `).join('');
-                }
-            }
-        }
-
-        function setHomeRefreshInterval(seconds) {
-            homeRefreshIntervalSeconds = parseInt(seconds, 10);
-            homeTimerRemaining = homeRefreshIntervalSeconds;
-            
-            if (homeIntervalHandle) clearInterval(homeIntervalHandle);
-            if (homeCountdownHandle) clearInterval(homeCountdownHandle);
-
-            const countdownEl = document.getElementById('home-countdown');
-            if (homeRefreshIntervalSeconds <= 0) {
-                if (countdownEl) countdownEl.textContent = '(Paused)';
-                return;
-            }
-
-            // Countdown ticker
-            homeCountdownHandle = setInterval(() => {
-                homeTimerRemaining--;
-                if (homeTimerRemaining <= 0) {
-                    homeTimerRemaining = homeRefreshIntervalSeconds;
-                }
-                if (countdownEl) countdownEl.textContent = `(${homeTimerRemaining}s)`;
-            }, 1000);
-
-            // Fetcher interval
-            homeIntervalHandle = setInterval(() => {
-                fetchHomeStats();
-            }, homeRefreshIntervalSeconds * 1000);
-        }
-
-        // Initialize dashboard when document loads or section is displayed
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => {
-                fetchHomeStats();
-                setHomeRefreshInterval(5);
-            });
-        } else {
-            fetchHomeStats();
-            setHomeRefreshInterval(5);
-        }
-    </script>
-</section>
-
-
-<section class="content-sec" id="wfex_docs">
-
-        <header class="sec-header">
-            <span><em>WitchcraftFEX</em></span>
-        </header>
-        <iframe src="book.html" class="outputer outputer-xl" frameborder="0" sandbox="allow-scripts allow-same-origin"></iframe>
-
-    </section>
-
-
-<section class="content-sec" id="haki">
-        <div class="haki">
-            <div class="haki-search-ctn">
-                <input type="text" class="haki_search" id="haki_search" name="haki_search"
-                    placeholder="Enter NettravalerEX.v6 script here!">
-                <input class="haki_search haki_go" type="submit" hx-get="http://localhost:5500"
-                    hx-include="#haki_search" hx-target="#haki_output">
-            </div>
-            <div class="outputer haki_putter" id="haki_output">
-                <p>neko hackers inside >_<</p>
-            </div>
-        </div>
-    </section>
-
-
-<section class="content-sec" id="harpia_ai">
-    <header class="sec-header harpia-header">
-        <div class="harpia-header-left">
-            <span class="harpia-title">Harpia AI - MCP Agent</span>
-            <span id="harpia-status-badge" class="harpia-status-badge">● MCP READY</span>
-        </div>
-        <div class="harpia-header-actions">
-            <button type="button" class="btn-downloader harpia-header-btn" onclick="switchHarpiaView('chat')">Agent Chat</button>
-            <button type="button" class="btn-downloader harpia-header-btn" onclick="switchHarpiaView('llama')">Llama UI</button>
-            <button type="button" class="btn-downloader harpia-header-btn" onclick="clearHarpiaChat()">Clear</button>
-        </div>
-    </header>
-
-    <div id="harpia-chat-view" class="harpia-chat-view">
-        <div id="harpia-messages" class="harpia-messages">
-            <div class="harpia-bubble">
-                <strong class="harpia-role-assistant">Harpia:</strong>
-                <div class="harpia-bubble-text">
-                    Harpia MCP Agent online. Ask me to run scans, inspect system stats, or execute Xcript automation.<br>
-                    <span class="harpia-shortcuts-hint">Shortcuts: <code>/mcp witchcraft_search_binds {"cmd_backend":"nmap"}</code> | <code>/xcript declare x = "hello"; echo x</code> | <code>/shell &lt;cmd&gt;</code></span>
-                </div>
-            </div>
-        </div>
-
-        <form id="harpia-chat-form" class="harpia-chat-form" onsubmit="sendHarpiaMessage(event)">
-            <input
-                type="text"
-                id="harpia-input"
-                class="harpia-input"
-                placeholder="Ask Harpia AI or run /mcp <tool> <json>, /xcript <code>, or /shell <cmd>..."
-                autocomplete="off"
-            />
-            <button type="submit" id="harpia-send-btn" class="form-text-submit harpia-send-btn">
-                Send
-            </button>
-        </form>
-    </div>
-
-    <div id="harpia-llama-view" class="harpia-llama-view">
-        <iframe src="http://localhost:5599" class="outputer outputer-xl" frameborder="0"></iframe>
-    </div>
-
-    <script>
-        let harpiaHistory = [];
-
-        function setHarpiaBadge(text, stateClass) {
-            const badge = document.getElementById('harpia-status-badge');
-            if (!badge) return;
-            badge.textContent = text;
-            badge.className = 'harpia-status-badge' + (stateClass ? ' ' + stateClass : '');
-        }
-
-        function switchHarpiaView(mode) {
-            const chatView = document.getElementById('harpia-chat-view');
-            const llamaView = document.getElementById('harpia-llama-view');
-            if (mode === 'llama') {
-                chatView.style.display = 'none';
-                llamaView.style.display = 'block';
-            } else {
-                chatView.style.display = 'flex';
-                llamaView.style.display = 'none';
-            }
-        }
-
-        function escapeHarpiaHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
-        }
-
-        function appendHarpiaBubble(role, text, toolCalls) {
-            const container = document.getElementById('harpia-messages');
-            if (!container) return;
-
-            const isUser = role === 'user';
-            const wrapper = document.createElement('div');
-            wrapper.className = isUser ? 'harpia-bubble harpia-bubble-user' : 'harpia-bubble';
-
-            let toolsHtml = '';
-            if (Array.isArray(toolCalls) && toolCalls.length > 0) {
-                toolsHtml = toolCalls.map(tc => {
-                    let displayContent = tc.output;
-                    let isHtml = false;
-                    try {
-                        const parsed = JSON.parse(tc.output);
-                        if (parsed && (typeof parsed.stdout === 'string' || typeof parsed.stderr === 'string')) {
-                            const outPart = parsed.stdout || '';
-                            const errPart = parsed.stderr ? `\n[stderr]\n${parsed.stderr}` : '';
-                            displayContent = outPart + errPart;
-                            isHtml = displayContent.includes('<span') || displayContent.includes('<div') || displayContent.includes('<p');
+                            }
                         }
-                    } catch (e) {}
+                    }
 
-                    const renderedBody = isHtml
-                        ? `<div class="harpia-tool-output">${displayContent}</div>`
-                        : `<pre class="harpia-tool-output">${escapeHarpiaHtml(displayContent)}</pre>`;
+                    function setHomeRefreshInterval(seconds) {
+                        homeRefreshIntervalSeconds = parseInt(seconds, 10);
+                        homeTimerRemaining = homeRefreshIntervalSeconds;
 
-                    return `
+                        if (homeIntervalHandle) clearInterval(homeIntervalHandle);
+                        if (homeCountdownHandle) clearInterval(homeCountdownHandle);
+
+                        const countdownEl = document.getElementById('home-countdown');
+                        if (homeRefreshIntervalSeconds <= 0) {
+                            if (countdownEl) countdownEl.textContent = '(Paused)';
+                            return;
+                        }
+
+                        // Countdown ticker
+                        homeCountdownHandle = setInterval(() => {
+                            homeTimerRemaining--;
+                            if (homeTimerRemaining <= 0) {
+                                homeTimerRemaining = homeRefreshIntervalSeconds;
+                            }
+                            if (countdownEl) countdownEl.textContent = `(${homeTimerRemaining}s)`;
+                        }, 1000);
+
+                        // Fetcher interval
+                        homeIntervalHandle = setInterval(() => {
+                            fetchHomeStats();
+                        }, homeRefreshIntervalSeconds * 1000);
+                    }
+
+                    // Initialize dashboard when document loads or section is displayed
+                    if (document.readyState === 'loading') {
+                        document.addEventListener('DOMContentLoaded', () => {
+                            fetchHomeStats();
+                            setHomeRefreshInterval(5);
+                        });
+                    } else {
+                        fetchHomeStats();
+                        setHomeRefreshInterval(5);
+                    }
+                </script>
+            </section>
+
+
+            <section class="content-sec" id="wfex_docs">
+
+                <header class="sec-header">
+                    <span><em>WitchcraftFEX</em></span>
+                </header>
+                <iframe src="book.html" class="outputer outputer-xl" frameborder="0"
+                    sandbox="allow-scripts allow-same-origin"></iframe>
+
+            </section>
+
+
+            <section class="content-sec" id="wfex_toolkitty">
+
+                <header class="sec-header">
+                    <span><em>ToolKitty</em></span>
+                </header>
+                <iframe src="toolkitty.html" class="outputer outputer-xl" frameborder="0"
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"></iframe>
+
+            </section>
+
+
+            <section class="content-sec" id="haki">
+                <div class="haki">
+                    <div class="haki-search-ctn">
+                        <input type="text" class="haki_search" id="haki_search" name="haki_search"
+                            placeholder="Enter NettravalerEX.v6 script here!">
+                        <input class="haki_search haki_go" type="submit" hx-get="http://localhost:5500"
+                            hx-include="#haki_search" hx-target="#haki_output">
+                    </div>
+                    <div class="outputer haki_putter" id="haki_output">
+                        <p>neko hackers inside >_<< /p>
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="content-sec" id="harpia_ai">
+                <header class="sec-header harpia-header">
+                    <div class="harpia-header-left">
+                        <span class="harpia-title">Harpia AI - MCP Agent</span>
+                        <span id="harpia-status-badge" class="harpia-status-badge">● MCP READY</span>
+                    </div>
+                    <div class="harpia-header-actions">
+                        <button type="button" class="btn-downloader harpia-header-btn"
+                            onclick="switchHarpiaView('chat')">Agent Chat</button>
+                        <button type="button" class="btn-downloader harpia-header-btn"
+                            onclick="switchHarpiaView('llama')">Llama UI</button>
+                        <button type="button" class="btn-downloader harpia-header-btn"
+                            onclick="clearHarpiaChat()">Clear</button>
+                    </div>
+                </header>
+
+                <div id="harpia-chat-view" class="harpia-chat-view">
+                    <div id="harpia-messages" class="harpia-messages">
+                        <div class="harpia-bubble">
+                            <strong class="harpia-role-assistant">Harpia:</strong>
+                            <div class="harpia-bubble-text">
+                                Harpia MCP Agent online. Ask me to run scans, inspect system stats, or execute Xcript
+                                automation.<br>
+                                <span class="harpia-shortcuts-hint">Shortcuts:
+                                    <code>/mcp witchcraft_search_binds {"cmd_backend":"nmap"}</code> |
+                                    <code>/xcript declare x = "hello"; echo x</code> |
+                                    <code>/shell &lt;cmd&gt;</code></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="harpia-chat-form" class="harpia-chat-form" onsubmit="sendHarpiaMessage(event)">
+                        <input type="text" id="harpia-input" class="harpia-input"
+                            placeholder="Ask Harpia AI or run /mcp <tool> <json>, /xcript <code>, or /shell <cmd>..."
+                            autocomplete="off" />
+                        <button type="submit" id="harpia-send-btn" class="form-text-submit harpia-send-btn">
+                            Send
+                        </button>
+                    </form>
+                </div>
+
+                <div id="harpia-llama-view" class="harpia-llama-view">
+                    <iframe src="http://localhost:5599" class="outputer outputer-xl" frameborder="0"></iframe>
+                </div>
+
+                <script>
+                    let harpiaHistory = [];
+
+                    function setHarpiaBadge(text, stateClass) {
+                        const badge = document.getElementById('harpia-status-badge');
+                        if (!badge) return;
+                        badge.textContent = text;
+                        badge.className = 'harpia-status-badge' + (stateClass ? ' ' + stateClass : '');
+                    }
+
+                    function switchHarpiaView(mode) {
+                        const chatView = document.getElementById('harpia-chat-view');
+                        const llamaView = document.getElementById('harpia-llama-view');
+                        if (mode === 'llama') {
+                            chatView.style.display = 'none';
+                            llamaView.style.display = 'block';
+                        } else {
+                            chatView.style.display = 'flex';
+                            llamaView.style.display = 'none';
+                        }
+                    }
+
+                    function escapeHarpiaHtml(str) {
+                        return String(str || '')
+                            .replace(/&/g, '&amp;')
+                            .replace(/</g, '&lt;')
+                            .replace(/>/g, '&gt;');
+                    }
+
+                    function appendHarpiaBubble(role, text, toolCalls) {
+                        const container = document.getElementById('harpia-messages');
+                        if (!container) return;
+
+                        const isUser = role === 'user';
+                        const wrapper = document.createElement('div');
+                        wrapper.className = isUser ? 'harpia-bubble harpia-bubble-user' : 'harpia-bubble';
+
+                        let toolsHtml = '';
+                        if (Array.isArray(toolCalls) && toolCalls.length > 0) {
+                            toolsHtml = toolCalls.map(tc => {
+                                let displayContent = tc.output;
+                                let isHtml = false;
+                                try {
+                                    const parsed = JSON.parse(tc.output);
+                                    if (parsed && (typeof parsed.stdout === 'string' || typeof parsed.stderr === 'string')) {
+                                        const outPart = parsed.stdout || '';
+                                        const errPart = parsed.stderr ? `\n[stderr]\n${parsed.stderr}` : '';
+                                        displayContent = outPart + errPart;
+                                        isHtml = displayContent.includes('<span') || displayContent.includes('<div') || displayContent.includes('<p');
+                                    }
+                                } catch (e) { }
+
+                                const renderedBody = isHtml
+                                    ? `<div class="harpia-tool-output">${displayContent}</div>`
+                                    : `<pre class="harpia-tool-output">${escapeHarpiaHtml(displayContent)}</pre>`;
+
+                                return `
                         <div class="harpia-tool-card">
                             <div class="harpia-tool-header">
                                 MCP Tool: ${escapeHarpiaHtml(tc.name)} <span class="harpia-tool-args">${escapeHarpiaHtml(JSON.stringify(tc.arguments || {}))}</span>
@@ -2044,34 +1472,34 @@
                             ${renderedBody}
                         </div>
                     `;
-                }).join('');
-            }
+                            }).join('');
+                        }
 
-            const title = isUser
-                ? '<strong class="harpia-role-user">Operator:</strong>'
-                : '<strong class="harpia-role-assistant">Harpia:</strong>';
+                        const title = isUser
+                            ? '<strong class="harpia-role-user">Operator:</strong>'
+                            : '<strong class="harpia-role-assistant">Harpia:</strong>';
 
-            wrapper.innerHTML = `
+                        wrapper.innerHTML = `
                 ${title}
                 ${toolsHtml}
                 <div class="harpia-bubble-text">${escapeHarpiaHtml(text)}</div>
             `;
-            container.appendChild(wrapper);
-            container.scrollTop = container.scrollHeight;
-        }
+                        container.appendChild(wrapper);
+                        container.scrollTop = container.scrollHeight;
+                    }
 
-        function appendShellApprovalCard(sessionId, pendingAction) {
-            const container = document.getElementById('harpia-messages');
-            if (!container) return;
+                    function appendShellApprovalCard(sessionId, pendingAction) {
+                        const container = document.getElementById('harpia-messages');
+                        if (!container) return;
 
-            const card = document.createElement('div');
-            card.id = 'approval-' + sessionId;
-            card.className = 'harpia-approval-card';
+                        const card = document.createElement('div');
+                        card.id = 'approval-' + sessionId;
+                        card.className = 'harpia-approval-card';
 
-            const cmdVal = escapeHarpiaHtml(pendingAction.command || '');
-            const reasonVal = escapeHarpiaHtml(pendingAction.reason || 'Pure shell command proposed by Harpia.');
+                        const cmdVal = escapeHarpiaHtml(pendingAction.command || '');
+                        const reasonVal = escapeHarpiaHtml(pendingAction.reason || 'Pure shell command proposed by Harpia.');
 
-            card.innerHTML = `
+                        card.innerHTML = `
                 <div class="harpia-approval-title">[SHELL PROPOSTO] Aprovação necessária</div>
                 <div class="harpia-approval-reason">Motivo: ${reasonVal}</div>
                 <input type="text" id="approval-cmd-${sessionId}" class="form-control harpia-approval-input" value="${cmdVal}">
@@ -2080,171 +1508,175 @@
                     <button type="button" class="btn btn-secondary btn-sm" onclick="resolveShellApproval('${sessionId}', false)">Recusar</button>
                 </div>
             `;
-            container.appendChild(card);
-            container.scrollTop = container.scrollHeight;
-        }
+                        container.appendChild(card);
+                        container.scrollTop = container.scrollHeight;
+                    }
 
-        function handleHarpiaResponse(data, promptForHistory) {
-            const reply = data.reply || data.error || 'No response';
-            const calls = data.tool_calls || [];
+                    function handleHarpiaResponse(data, promptForHistory) {
+                        const reply = data.reply || data.error || 'No response';
+                        const calls = data.tool_calls || [];
 
-            if (data.status === 'awaiting_approval' && data.session_id && data.pending_action) {
-                if (calls.length > 0) {
-                    appendHarpiaBubble('assistant', '', calls);
-                }
-                appendShellApprovalCard(data.session_id, data.pending_action);
-                setHarpiaBadge('● AWAITING SHELL APPROVAL', 'is-approval');
-                return;
-            }
+                        if (data.status === 'awaiting_approval' && data.session_id && data.pending_action) {
+                            if (calls.length > 0) {
+                                appendHarpiaBubble('assistant', '', calls);
+                            }
+                            appendShellApprovalCard(data.session_id, data.pending_action);
+                            setHarpiaBadge('● AWAITING SHELL APPROVAL', 'is-approval');
+                            return;
+                        }
 
-            appendHarpiaBubble('assistant', reply, calls);
-            if (promptForHistory) {
-                harpiaHistory.push({ role: 'user', content: promptForHistory });
-            }
-            if (calls.length > 0) {
-                const callsLog = calls.map(tc => `<tool_call>${JSON.stringify({ name: tc.name, arguments: tc.arguments || {} })}</tool_call>`).join('\n');
-                harpiaHistory.push({ role: 'assistant', content: callsLog });
-                harpiaHistory.push({ role: 'user', content: '[Previous tool output already displayed to operator]' });
-            }
-            harpiaHistory.push({ role: 'assistant', content: reply });
-            if (data.status === 'offline') {
-                setHarpiaBadge('● LLM OFFLINE (MCP DIRECT)', 'is-offline');
-            } else {
-                setHarpiaBadge('● MCP READY', '');
-            }
-        }
+                        appendHarpiaBubble('assistant', reply, calls);
+                        if (promptForHistory) {
+                            harpiaHistory.push({ role: 'user', content: promptForHistory });
+                        }
+                        if (calls.length > 0) {
+                            const callsLog = calls.map(tc => `<tool_call>${JSON.stringify({ name: tc.name, arguments: tc.arguments || {} })}</tool_call>`).join('\n');
+                            harpiaHistory.push({ role: 'assistant', content: callsLog });
+                            harpiaHistory.push({ role: 'user', content: '[Previous tool output already displayed to operator]' });
+                        }
+                        harpiaHistory.push({ role: 'assistant', content: reply });
+                        if (data.status === 'offline') {
+                            setHarpiaBadge('● LLM OFFLINE (MCP DIRECT)', 'is-offline');
+                        } else {
+                            setHarpiaBadge('● MCP READY', '');
+                        }
+                    }
 
-        function resolveShellApproval(sessionId, approved) {
-            const card = document.getElementById('approval-' + sessionId);
-            const cmdInput = document.getElementById('approval-cmd-' + sessionId);
-            const editedCmd = cmdInput ? cmdInput.value.trim() : null;
-            if (card) card.remove();
+                    function resolveShellApproval(sessionId, approved) {
+                        const card = document.getElementById('approval-' + sessionId);
+                        const cmdInput = document.getElementById('approval-cmd-' + sessionId);
+                        const editedCmd = cmdInput ? cmdInput.value.trim() : null;
+                        if (card) card.remove();
 
-            setHarpiaBadge(approved ? '● EXECUTING SHELL...' : '● REPLANNING...', 'is-thinking');
+                        setHarpiaBadge(approved ? '● EXECUTING SHELL...' : '● REPLANNING...', 'is-thinking');
 
-            const ztoken = (document.getElementById('ztoken') || {}).value || '';
-            fetch('/api/harpia/approve', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-Auth-Token': ztoken
-                },
-                body: JSON.stringify({
-                    session_id: sessionId,
-                    approved: approved,
-                    edited_command: approved ? editedCmd : null,
-                    ztoken: ztoken
-                })
-            })
-            .then(r => r.json())
-            .then(data => handleHarpiaResponse(data, null))
-            .catch(err => appendHarpiaBubble('assistant', '[Connection Error] ' + err.message, []));
-        }
+                        const ztoken = (document.getElementById('ztoken') || {}).value || '';
+                        fetch('/api/harpia/approve', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-Auth-Token': ztoken
+                            },
+                            body: JSON.stringify({
+                                session_id: sessionId,
+                                approved: approved,
+                                edited_command: approved ? editedCmd : null,
+                                ztoken: ztoken
+                            })
+                        })
+                            .then(r => r.json())
+                            .then(data => handleHarpiaResponse(data, null))
+                            .catch(err => appendHarpiaBubble('assistant', '[Connection Error] ' + err.message, []));
+                    }
 
-        function clearHarpiaChat() {
-            harpiaHistory = [];
-            const container = document.getElementById('harpia-messages');
-            if (container) container.innerHTML = '';
-            appendHarpiaBubble('assistant', 'Chat history cleared. Ready for next operation.', []);
-        }
+                    function clearHarpiaChat() {
+                        harpiaHistory = [];
+                        const container = document.getElementById('harpia-messages');
+                        if (container) container.innerHTML = '';
+                        appendHarpiaBubble('assistant', 'Chat history cleared. Ready for next operation.', []);
+                    }
 
-        function sendHarpiaMessage(e) {
-            e.preventDefault();
-            const input = document.getElementById('harpia-input');
-            const btn = document.getElementById('harpia-send-btn');
-            if (!input || !input.value.trim()) return;
+                    function sendHarpiaMessage(e) {
+                        e.preventDefault();
+                        const input = document.getElementById('harpia-input');
+                        const btn = document.getElementById('harpia-send-btn');
+                        if (!input || !input.value.trim()) return;
 
-            const prompt = input.value.trim();
-            input.value = '';
-            appendHarpiaBubble('user', prompt, []);
+                        const prompt = input.value.trim();
+                        input.value = '';
+                        appendHarpiaBubble('user', prompt, []);
 
-            if (btn) btn.disabled = true;
-            setHarpiaBadge('● THINKING...', 'is-thinking');
+                        if (btn) btn.disabled = true;
+                        setHarpiaBadge('● THINKING...', 'is-thinking');
 
-            const ztoken = (document.getElementById('ztoken') || {}).value || '';
+                        const ztoken = (document.getElementById('ztoken') || {}).value || '';
 
-            fetch('/api/harpia/chat', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-Auth-Token': ztoken
-                },
-                body: JSON.stringify({
-                    prompt: prompt,
-                    history: harpiaHistory,
-                    ztoken: ztoken
-                })
-            })
-            .then(r => r.json())
-            .then(data => handleHarpiaResponse(data, prompt))
-            .catch(err => {
-                appendHarpiaBubble('assistant', '[Connection Error] ' + err.message, []);
-            })
-            .finally(() => {
-                if (btn) btn.disabled = false;
-            });
-        }
-    </script>
-</section>
+                        fetch('/api/harpia/chat', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-Auth-Token': ztoken
+                            },
+                            body: JSON.stringify({
+                                prompt: prompt,
+                                history: harpiaHistory,
+                                ztoken: ztoken
+                            })
+                        })
+                            .then(r => r.json())
+                            .then(data => handleHarpiaResponse(data, prompt))
+                            .catch(err => {
+                                appendHarpiaBubble('assistant', '[Connection Error] ' + err.message, []);
+                            })
+                            .finally(() => {
+                                if (btn) btn.disabled = false;
+                            });
+                    }
+                </script>
+            </section>
 
 
-<section class="content-sec" id="settings">
-    <div class="settings-container">
+            <section class="content-sec" id="settings">
+                <div class="settings-container">
 
-        <header class="sec-header">
-            <span><em>Settings</em></span>
-        </header>
+                    <header class="sec-header">
+                        <span><em>Settings</em></span>
+                    </header>
 
-        <div class="settings-wallpaper">
+                    <div class="settings-wallpaper">
 
-            <div class="settings-wallpaper-ctn theme-swatch-witchcraft">
-                <button type="button" class="wallpaper-selector bg-4" onclick="applyTheme('witchcraft')"></button>
-                <h3>Witchcraft (Default)</h3>
-            </div>
+                        <div class="settings-wallpaper-ctn theme-swatch-witchcraft">
+                            <button type="button" class="wallpaper-selector bg-4"
+                                onclick="applyTheme('witchcraft')"></button>
+                            <h3>Witchcraft (Default)</h3>
+                        </div>
 
-            <div class="settings-wallpaper-ctn theme-swatch-neon">
-                <button type="button" class="wallpaper-selector bg-0" onclick="applyTheme('neon')"></button>
-                <h3>Neon Purple</h3>
-            </div>
+                        <div class="settings-wallpaper-ctn theme-swatch-neon">
+                            <button type="button" class="wallpaper-selector bg-0" onclick="applyTheme('neon')"></button>
+                            <h3>Neon Purple</h3>
+                        </div>
 
-            <div class="settings-wallpaper-ctn theme-swatch-embers">
-                <button type="button" class="wallpaper-selector bg-5" onclick="applyTheme('embers')"></button>
-                <h3>Embers</h3>
-            </div>
+                        <div class="settings-wallpaper-ctn theme-swatch-embers">
+                            <button type="button" class="wallpaper-selector bg-5"
+                                onclick="applyTheme('embers')"></button>
+                            <h3>Embers</h3>
+                        </div>
 
-            <div class="settings-wallpaper-ctn theme-swatch-lucy">
-                <button type="button" class="wallpaper-selector bg-1" onclick="applyTheme('lucy')"></button>
-                <h3>Lucy</h3>
-            </div>
+                        <div class="settings-wallpaper-ctn theme-swatch-lucy">
+                            <button type="button" class="wallpaper-selector bg-1" onclick="applyTheme('lucy')"></button>
+                            <h3>Lucy</h3>
+                        </div>
 
-            <div class="settings-wallpaper-ctn theme-swatch-cyberpunk">
-                <button type="button" class="wallpaper-selector bg-2" onclick="applyTheme('cyberpunk')"></button>
-                <h3>Cyberpunk 2077</h3>
-            </div>
+                        <div class="settings-wallpaper-ctn theme-swatch-cyberpunk">
+                            <button type="button" class="wallpaper-selector bg-2"
+                                onclick="applyTheme('cyberpunk')"></button>
+                            <h3>Cyberpunk 2077</h3>
+                        </div>
 
-            <div class="settings-wallpaper-ctn theme-swatch-neon">
-                <button type="button" class="wallpaper-selector bg-3" onclick="applyTheme('neko')"></button>
-                <h3>Neko girl</h3>
-            </div>
+                        <div class="settings-wallpaper-ctn theme-swatch-neon">
+                            <button type="button" class="wallpaper-selector bg-3" onclick="applyTheme('neko')"></button>
+                            <h3>Neko girl</h3>
+                        </div>
 
-            <div class="settings-wallpaper-ctn theme-swatch-darkwaves">
-                <button type="button" class="wallpaper-selector bg-6" onclick="applyTheme('darkwaves')"></button>
-                <h3>Dark waves</h3>
-            </div>
+                        <div class="settings-wallpaper-ctn theme-swatch-darkwaves">
+                            <button type="button" class="wallpaper-selector bg-6"
+                                onclick="applyTheme('darkwaves')"></button>
+                            <h3>Dark waves</h3>
+                        </div>
+
+                    </div>
+
+
+                </div>
+            </section>
+
+            <div id="dynamic_tool_container"></div>
 
         </div>
-
-
-    </div>
-</section>
-
-                <div id="dynamic_tool_container"></div>
-                
-            </div>
-            <div class="container chat" id="ia_chatbot_win">
-                <div class="chat-toolbar">
-                    <button class="chat-btn">M</button>
-                    <button class="chat-btn" hx-on:click="
+        <div class="container chat" id="ia_chatbot_win">
+            <div class="chat-toolbar">
+                <button class="chat-btn">M</button>
+                <button class="chat-btn" hx-on:click="
                         if (document.getElementById('ia_chatbot_win').style.display === 'none' || document.getElementById('ia_chatbot_win').style.display === '') {
                         document.querySelector('main').style.gridTemplateColumns = '300px 2fr 1fr';
                         document.getElementById('ia_chatbot_win').style.display = 'block';
@@ -2253,10 +1685,11 @@
                         document.getElementById('ia_chatbot_win').style.display = 'none';
                         }
                     ">X</button>
-                </div>
-                <iframe src="http://localhost:5599" frameborder="0" class="outputer chat-iframe"></iframe>
             </div>
-        </main>
-    </body>
-    <script src="assets/oneko.js"></script>
-    </html>
+            <iframe src="http://localhost:5599" frameborder="0" class="outputer chat-iframe"></iframe>
+        </div>
+    </main>
+</body>
+<script src="assets/oneko.js"></script>
+
+</html>

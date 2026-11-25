@@ -1,0 +1,32 @@
+<div class="tk-tool" data-tk-tool="reverse_text">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Reverse Text</h2>
+    <p class="tk-tool-desc">Reverses characters, word order, or line order.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_mode">Mode</label><select class="tk-select" id="tk_mode" name="mode">
+<option value="characters" selected>Characters</option>
+<option value="words">Words</option>
+<option value="lines">Lines</option>
+</select></div>
+</div><div class="tk-field"><label class="tk-label" for="tk_text">Text</label><textarea class="tk-textarea" id="tk_text" name="text" placeholder="Enter text..."></textarea></div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Reverse</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

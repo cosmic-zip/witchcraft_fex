@@ -1,0 +1,35 @@
+<div class="tk-tool" data-tk-tool="credit_card_generator">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Credit Card Generator</h2>
+    <p class="tk-tool-desc">Generates a Luhn-valid credit card number with CVV and expiration date.</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_brand">Brand</label><select class="tk-select" id="tk_brand" name="brand">
+<option value="visa" selected>Visa</option>
+<option value="mastercard">Mastercard</option>
+<option value="amex">American Express</option>
+<option value="elo">Elo</option>
+<option value="hipercard">Hipercard</option>
+<option value="discover">Discover</option>
+</select></div>
+</div><label class="tk-field-inline"><input type="checkbox" id="tk_formatted" name="formatted" checked><span>With spaces</span></label>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Generate</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      
+    </div>
+  </form>
+  
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>

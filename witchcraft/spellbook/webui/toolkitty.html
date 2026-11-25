@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToolKitty</title>
+  <link rel="stylesheet" href="assets/ui.css">
+  <link rel="stylesheet" href="assets/toolkitty.css?v=2">
+  <script src="assets/ui.js"></script>
+  <script src="assets/toolkitty_logic.js?v=2"></script>
+  <script src="assets/toolkitty_ui.js?v=2"></script>
+</head>
+<body class="tk-body">
+  <div class="tk-shell">
+    <aside class="tk-sidebar">
+      <div class="tk-brand">
+        <span class="tk-brand-title">TOOLKITTY</span>
+        <span class="tk-brand-sub">74 local tools</span>
+      </div>
+      <div class="tk-search-wrap">
+        <input type="text" id="tk-search" class="tk-search" placeholder="Filter tools...">
+      </div>
+      <div class="tk-section-label">Computing</div>
+      <div class="tk-group">
+        <button type="button" class="tk-group-btn">Generators (26)</button>
+        <div class="tk-group-list is-open">
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/certificate_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Certificate Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/cnh_generator.html" hx-target="#tk-main" hx-swap="innerHTML">CNH Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/bank_account_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Bank Account Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/cpf_generator.html" hx-target="#tk-main" hx-swap="innerHTML">CPF Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/resume_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Resume Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/fancy_text_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Fancy Text Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/nickname_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Nickname Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/name_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Name Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/random_number_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Random Number Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/pis_generator.html" hx-target="#tk-main" hx-swap="innerHTML">PIS/PASEP Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/renavam_generator.html" hx-target="#tk-main" hx-swap="innerHTML">RENAVAM Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/vehicle_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Vehicle Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/license_plate_generator.html" hx-target="#tk-main" hx-swap="innerHTML">License Plate Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/symbols_to_copy.html" hx-target="#tk-main" hx-swap="innerHTML">Symbols to Copy</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/cnpj_generator.html" hx-target="#tk-main" hx-swap="innerHTML">CNPJ Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/cep_generator.html" hx-target="#tk-main" hx-swap="innerHTML">CEP Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/rg_generator.html" hx-target="#tk-main" hx-swap="innerHTML">RG Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/state_registration_generator.html" hx-target="#tk-main" hx-swap="innerHTML">State Registration (IE) Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/voter_id_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Voter ID Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/credit_card_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Credit Card Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/person_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Person Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/company_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Company Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/image_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Image Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/lorem_ipsum_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Lorem Ipsum Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/password_generator.html" hx-target="#tk-main" hx-swap="innerHTML">Password Generator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/number_drawer.html" hx-target="#tk-main" hx-swap="innerHTML">Number Drawer</button>
+        </div>
+      </div>
+      <div class="tk-group">
+        <button type="button" class="tk-group-btn">Validators (11)</button>
+        <div class="tk-group-list">
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/credit_card_validator.html" hx-target="#tk-main" hx-swap="innerHTML">Credit Card Validator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/bank_account_validator.html" hx-target="#tk-main" hx-swap="innerHTML">Bank Account Validator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/certificate_validator.html" hx-target="#tk-main" hx-swap="innerHTML">Certificate Validator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/cnh_validator.html" hx-target="#tk-main" hx-swap="innerHTML">CNH Validator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/cnpj_validator.html" hx-target="#tk-main" hx-swap="innerHTML">CNPJ Validator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/cpf_validator.html" hx-target="#tk-main" hx-swap="innerHTML">CPF Validator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/pis_validator.html" hx-target="#tk-main" hx-swap="innerHTML">PIS/PASEP Validator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/renavam_validator.html" hx-target="#tk-main" hx-swap="innerHTML">RENAVAM Validator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/rg_validator.html" hx-target="#tk-main" hx-swap="innerHTML">RG Validator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/voter_id_validator.html" hx-target="#tk-main" hx-swap="innerHTML">Voter ID Validator</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/state_registration_validator.html" hx-target="#tk-main" hx-swap="innerHTML">State Registration (IE) Validator</button>
+        </div>
+      </div>
+      <div class="tk-group">
+        <button type="button" class="tk-group-btn">String Functions (14)</button>
+        <div class="tk-group-list">
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/spell_checker.html" hx-target="#tk-main" hx-swap="innerHTML">Spell Checker</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/alphabetical_order.html" hx-target="#tk-main" hx-swap="innerHTML">Alphabetical Order</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/character_counter.html" hx-target="#tk-main" hx-swap="innerHTML">Character Counter</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/word_occurrence_counter.html" hx-target="#tk-main" hx-swap="innerHTML">Word Occurrence Counter</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/text_to_html.html" hx-target="#tk-main" hx-swap="innerHTML">Text to HTML Converter</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/cut_text.html" hx-target="#tk-main" hx-swap="innerHTML">Cut Text</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/split_string.html" hx-target="#tk-main" hx-swap="innerHTML">Split String</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/character_info.html" hx-target="#tk-main" hx-swap="innerHTML">Character Info</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/reverse_text.html" hx-target="#tk-main" hx-swap="innerHTML">Reverse Text</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/custom_letters.html" hx-target="#tk-main" hx-swap="innerHTML">Custom Letters</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/case_converter.html" hx-target="#tk-main" hx-swap="innerHTML">Uppercase & Lowercase</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/number_to_words.html" hx-target="#tk-main" hx-swap="innerHTML">Number to Words</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/remove_accents.html" hx-target="#tk-main" hx-swap="innerHTML">Remove Accents</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/newline_replacer.html" hx-target="#tk-main" hx-swap="innerHTML">Remove or Replace \n</button>
+        </div>
+      </div>
+      <div class="tk-section-label">Math</div>
+      <div class="tk-group">
+        <button type="button" class="tk-group-btn">Online Calculators (7)</button>
+        <div class="tk-group-list">
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/roman_numerals.html" hx-target="#tk-main" hx-swap="innerHTML">Roman Numerals Converter</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/prime_factorization.html" hx-target="#tk-main" hx-swap="innerHTML">Prime Factorization</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/gcd.html" hx-target="#tk-main" hx-swap="innerHTML">GCD</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/lcm.html" hx-target="#tk-main" hx-swap="innerHTML">LCM</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/percentage.html" hx-target="#tk-main" hx-swap="innerHTML">Percentage</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/rule_of_three.html" hx-target="#tk-main" hx-swap="innerHTML">Rule of Three</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/division_remainder.html" hx-target="#tk-main" hx-swap="innerHTML">Division Remainder</button>
+        </div>
+      </div>
+      <div class="tk-group">
+        <button type="button" class="tk-group-btn">Area Calculators (13)</button>
+        <div class="tk-group-list">
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/area_circle.html" hx-target="#tk-main" hx-swap="innerHTML">Circle Area</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/area_square.html" hx-target="#tk-main" hx-swap="innerHTML">Square Area</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/area_rectangle.html" hx-target="#tk-main" hx-swap="innerHTML">Rectangle Area</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/area_triangle.html" hx-target="#tk-main" hx-swap="innerHTML">Triangle Area</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/area_pentagon.html" hx-target="#tk-main" hx-swap="innerHTML">Pentagon Area</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/area_hexagon.html" hx-target="#tk-main" hx-swap="innerHTML">Hexagon Area</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/area_regular_polygon.html" hx-target="#tk-main" hx-swap="innerHTML">Regular Polygon Area</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/area_rhombus.html" hx-target="#tk-main" hx-swap="innerHTML">Rhombus Area</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/area_trapezoid.html" hx-target="#tk-main" hx-swap="innerHTML">Trapezoid Area</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/area_parallelogram.html" hx-target="#tk-main" hx-swap="innerHTML">Parallelogram Area</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/area_ellipse.html" hx-target="#tk-main" hx-swap="innerHTML">Ellipse Area</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/area_annulus.html" hx-target="#tk-main" hx-swap="innerHTML">Annulus Area</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/area_circular_sector.html" hx-target="#tk-main" hx-swap="innerHTML">Circular Sector Area</button>
+        </div>
+      </div>
+      <div class="tk-group">
+        <button type="button" class="tk-group-btn">Date & Time (3)</button>
+        <div class="tk-group-list">
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/days_between_dates.html" hx-target="#tk-main" hx-swap="innerHTML">Days Between Dates</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/add_days_to_date.html" hx-target="#tk-main" hx-swap="innerHTML">Add Days to Date</button>
+          <button type="button" class="tk-nav-btn" hx-get="components/toolkitty/subtract_days_from_date.html" hx-target="#tk-main" hx-swap="innerHTML">Subtract Days from Date</button>
+        </div>
+      </div>
+    </aside>
+    <main id="tk-main" class="tk-main" hx-get="components/toolkitty/welcome.html" hx-trigger="load" hx-swap="innerHTML"></main>
+  </div>
+</body>
+</html>
