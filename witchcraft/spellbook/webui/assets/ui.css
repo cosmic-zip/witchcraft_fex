@@ -32,6 +32,29 @@
   --ok: rgb(0, 116, 128);
 }
 
+[data-theme="bladerunner"] {
+  --text-color: aliceblue;
+  --ancient: #ffb065;
+  --contrast: black;
+  --dk-ancient: #5b4f0e;
+  --warning: rgba(0, 0, 0, 0.8);
+  --bg: #666666;
+  --error: rgba(108, 0, 0, 0.8);
+  --ok: rgb(0, 116, 128);
+}
+
+
+[data-theme="darkcity"] {
+  --text-color: aliceblue;
+  --ancient: #5d6cff;
+  --contrast: black;
+  --dk-ancient: #0055a4;
+  --warning: rgba(0, 42, 140, 0.8);
+  --bg: #666666;
+  --error: rgba(108, 0, 0, 0.8);
+  --ok: rgb(0, 116, 128);
+}
+
 [data-theme="lucy"] {
   --text-color: aliceblue;
   --ancient: #8f1eb9;
@@ -70,7 +93,7 @@
   --ancient: #FFF;
   --contrast: black;
   --dk-ancient: #888;
-  --warning: rgba(0, 42, 140, 0.8);
+  --warning: rgba(44, 0, 80, 0.8);
   --bg: #666666;
   --error: rgba(34, 34, 34, 0.8);
   --ok: black;
@@ -112,6 +135,9 @@ body {
 [data-theme="cyberpunk"] body { background-image: url(bg2.jpg); }
 [data-theme="neko"] body { background-image: url(bg3.jpg); }
 [data-theme="darkwaves"] body { background-image: url(bg6.jpg); }
+[data-theme="darkcity"] body { background-image: url(city.jpg); }
+[data-theme="bladerunner"] body { background-image: url(blade.jpg); }
+
 
 textarea:focus,
 input:focus {
@@ -651,6 +677,14 @@ main {
 
 .bg-6 {
   background-image: url(bg6.jpg);
+}
+
+.darkcity {
+  background-image: url(city.jpg);
+}
+
+.bladerunner {
+  background-image: url(blade.jpg);
 }
 
 .harpia-header {

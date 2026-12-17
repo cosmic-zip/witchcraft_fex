@@ -40,11 +40,16 @@
                 <h3>extensions</h3>
                 <button type="submit" class="sidebar-submit" onclick="toggleSection('default')">㊊ Home</button>
                 <button type="submit" class="sidebar-submit" onclick="toggleSection('wfex_docs')">㊊ Handbook</button>
-                <button type="submit" class="sidebar-submit" onclick="toggleSection('wfex_toolkitty')">㊊ ToolKitty</button>
-                <button type="submit" class="sidebar-submit" onclick="toggleSection('haki')">㊊ Haki search</button>
+                <button type="submit" class="sidebar-submit" onclick="toggleSection('wfex_toolkitty')">㊊
+                    ToolKitty</button>
+                <button type="submit" class="sidebar-submit" onclick="toggleSection('eog')">㊊ EOG search</button>
                 <button type="submit" class="sidebar-submit" onclick="toggleSection('harpia_ai')">㊊ Harpia</button>
                 <button type="submit" class="sidebar-submit" onclick="toggleSection('settings')">㊊ Settings</button>
                 <h3>categories</h3>
+
+
+
+
 
                 <div class="category-group">
                     <button type="button" class="sidebar-category-btn"
@@ -165,9 +170,9 @@
                     </div>
                 </div>
 
-
                 <div class="category-group">
-                    <button type="button" class="sidebar-category-btn" onclick="toggleCategory('cat_web')">WEB</button>
+                    <button type="button" class="sidebar-category-btn"
+                        onclick="toggleCategory('cat_web')">WEB</button>
                     <div class="sidebar-category-menu" id="cat_web">
                         <button type="button" class="sidebar-submit" hx-get="components/tools/web.download.html"
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
@@ -189,9 +194,8 @@
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             curl.post.raw
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/curl.post.content_type.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.post.content_type.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             curl.post.content_type
                         </button>
                         <button type="button" class="sidebar-submit" hx-get="components/tools/curl.post.file.html"
@@ -234,8 +238,7 @@
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             chrome.headless.pdf
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/chrome.headless.screenshot.html"
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/chrome.headless.screenshot.html"
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             chrome.headless.screenshot
                         </button>
@@ -243,17 +246,15 @@
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             curl.put.json
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/curl.delete.with_body.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.delete.with_body.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             curl.delete.with_body
                         </button>
                         <button type="button" class="sidebar-submit" hx-get="components/tools/curl.request.cookie.html"
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             curl.request.cookie
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/curl.request.follow_redirect.html"
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.request.follow_redirect.html"
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             curl.request.follow_redirect
                         </button>
@@ -261,28 +262,23 @@
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             curl.request.timeout
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/curl.request.save_headers.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.request.save_headers.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             curl.request.save_headers
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/curl.request.custom_method.html"
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.request.custom_method.html"
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             curl.request.custom_method
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/curl.request.user_agent.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.request.user_agent.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             curl.request.user_agent
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/curl.request.insecure.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.request.insecure.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             curl.request.insecure
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/curl.request.include_headers.html"
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/curl.request.include_headers.html"
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             curl.request.include_headers
                         </button>
@@ -292,7 +288,6 @@
                         </button>
                     </div>
                 </div>
-
 
                 <div class="category-group">
                     <button type="button" class="sidebar-category-btn"
@@ -342,9 +337,8 @@
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             dos.post.bearer.json
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/dos.post.xsession.json.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/dos.post.xsession.json.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             dos.post.xsession.json
                         </button>
                         <button type="button" class="sidebar-submit" hx-get="components/tools/scanner.dns.html"
@@ -490,7 +484,6 @@
                     </div>
                 </div>
 
-
                 <div class="category-group">
                     <button type="button" class="sidebar-category-btn"
                         onclick="toggleCategory('cat_forensics')">FORENSICS</button>
@@ -598,7 +591,6 @@
                     </div>
                 </div>
 
-
                 <div class="category-group">
                     <button type="button" class="sidebar-category-btn"
                         onclick="toggleCategory('cat_system')">SYSTEM</button>
@@ -678,7 +670,6 @@
                     </div>
                 </div>
 
-
                 <div class="category-group">
                     <button type="button" class="sidebar-category-btn"
                         onclick="toggleCategory('cat_core')">CORE</button>
@@ -687,9 +678,8 @@
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             native.cosmic.report
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/native.cosmic.requests.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/native.cosmic.requests.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             native.cosmic.requests
                         </button>
                         <button type="button" class="sidebar-submit" hx-get="components/tools/native.cosmic.chrome.html"
@@ -751,7 +741,6 @@
                     </div>
                 </div>
 
-
                 <div class="category-group">
                     <button type="button" class="sidebar-category-btn"
                         onclick="toggleCategory('cat_containers')">CONTAINERS</button>
@@ -760,32 +749,28 @@
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             docker.stop.all
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/docker.remove.all.containers.html"
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.remove.all.containers.html"
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             docker.remove.all.containers
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/docker.remove.all.images.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.remove.all.images.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             docker.remove.all.images
                         </button>
                         <button type="button" class="sidebar-submit" hx-get="components/tools/docker.reset.html"
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             docker.reset
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/docker.install.script.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.install.script.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             docker.install.script
                         </button>
                         <button type="button" class="sidebar-submit" hx-get="components/tools/docker.user.addgroup.html"
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             docker.user.addgroup
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/docker.newgrp.refresh.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.newgrp.refresh.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             docker.newgrp.refresh
                         </button>
                         <button type="button" class="sidebar-submit" hx-get="components/tools/docker.compose.up.html"
@@ -804,9 +789,8 @@
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             docker.exec
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/docker.network.create.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/docker.network.create.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             docker.network.create
                         </button>
                         <button type="button" class="sidebar-submit" hx-get="components/tools/docker.volume.create.html"
@@ -824,7 +808,6 @@
                     </div>
                 </div>
 
-
                 <div class="category-group">
                     <button type="button" class="sidebar-category-btn"
                         onclick="toggleCategory('cat_firewall')">FIREWALL</button>
@@ -837,9 +820,8 @@
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             firewall.drop.in.all
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/firewall.drop.out.all.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/firewall.drop.out.all.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             firewall.drop.out.all
                         </button>
                         <button type="button" class="sidebar-submit" hx-get="components/tools/firewall.flush.html"
@@ -854,9 +836,8 @@
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             firewall.deny.ip
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/firewall.allow.interface.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/firewall.allow.interface.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             firewall.allow.interface
                         </button>
                         <button type="button" class="sidebar-submit" hx-get="components/tools/firewall.save.html"
@@ -871,14 +852,12 @@
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             firewall.list.rules
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/firewall.drop.port.range.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/firewall.drop.port.range.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             firewall.drop.port.range
                         </button>
                     </div>
                 </div>
-
 
                 <div class="category-group">
                     <button type="button" class="sidebar-category-btn"
@@ -915,7 +894,6 @@
                     </div>
                 </div>
 
-
                 <div class="category-group">
                     <button type="button" class="sidebar-category-btn"
                         onclick="toggleCategory('cat_antivirus')">ANTIVIRUS</button>
@@ -940,9 +918,8 @@
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             clamav.sigtool.hex
                         </button>
-                        <button type="button" class="sidebar-submit"
-                            hx-get="components/tools/clamav.sigtool.unpack.html" hx-target="#dynamic_tool_container"
-                            hx-swap="innerHTML" onclick="openDynamicTool()">
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/clamav.sigtool.unpack.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
                             clamav.sigtool.unpack
                         </button>
                         <button type="button" class="sidebar-submit" hx-get="components/tools/clamav.clamconf.html"
@@ -951,7 +928,6 @@
                         </button>
                     </div>
                 </div>
-
 
                 <div class="category-group">
                     <button type="button" class="sidebar-category-btn"
@@ -984,9 +960,16 @@
                     </div>
                 </div>
 
+
+
+
+
             </div>
         </div>
-        <div class="container"><input type="hidden" id="ztoken" name="ztoken"
+
+        <div class="container">
+
+            <input type="hidden" id="ztoken" name="ztoken"
                 value="b7a5f1f46944d5cc438646c547e20b177257608b5dfff41d7c5f063a6ea092fe">
             <section class="content-sec content-sec-visible" id="default">
                 <div class="home-dashboard">
@@ -1348,18 +1331,7 @@
             </section>
 
 
-            <section class="content-sec" id="haki">
-                <div class="haki">
-                    <div class="haki-search-ctn">
-                        <input type="text" class="haki_search" id="haki_search" name="haki_search"
-                            placeholder="Enter NettravalerEX.v6 script here!">
-                        <button type="submit" class="haki_search haki_go" hx-get="http://localhost:5500"
-                            hx-include="#haki_search" hx-target="#haki_output">Go</button>
-                    </div>
-                    <div class="outputer haki_putter" id="haki_output">
-                        <p>neko hackers inside &gt;_&lt;</p>
-                    </div>
-                </div>
+            <section class="content-sec" id="eog">
             </section>
 
 
@@ -1650,8 +1622,8 @@
                         </div>
 
                         <div class="settings-wallpaper-ctn theme-swatch-cyberpunk">
-                            <button type="button" class="wallpaper-selector bg-2" aria-label="Apply Cyberpunk 2077 theme"
-                                onclick="applyTheme('cyberpunk')"></button>
+                            <button type="button" class="wallpaper-selector bg-2"
+                                aria-label="Apply Cyberpunk 2077 theme" onclick="applyTheme('cyberpunk')"></button>
                             <h3>Cyberpunk 2077</h3>
                         </div>
 
@@ -1667,6 +1639,18 @@
                             <h3>Dark waves</h3>
                         </div>
 
+                        <div class="settings-wallpaper-ctn theme-swatch-darkwaves">
+                            <button type="button" class="wallpaper-selector darkcity"
+                                aria-label="Apply Dark waves theme" onclick="applyTheme('darkcity')"></button>
+                            <h3>Dark city</h3>
+                        </div>
+
+                        <div class="settings-wallpaper-ctn theme-swatch-darkwaves">
+                            <button type="button" class="wallpaper-selector bladerunner"
+                                aria-label="Apply Dark waves theme" onclick="applyTheme('bladerunner')"></button>
+                            <h3>Blade runner</h3>
+                        </div>
+
                     </div>
 
 
@@ -1676,6 +1660,7 @@
             <div id="dynamic_tool_container"></div>
 
         </div>
+
         <div class="container chat" id="ia_chatbot_win">
             <div class="chat-toolbar">
                 <button type="button" class="chat-btn">M</button>
