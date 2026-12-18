@@ -251,7 +251,8 @@
             "name": "disk.dump",
             "type": "shell",
             "category": "system",
-            "cmd_backend": "dc3dd"
+            "cmd_backend": "dc3dd",
+            "is_slow":"true"
         },
         {
             "arguments": {
@@ -744,7 +745,8 @@
             "name": "nuke.file",
             "type": "shell",
             "category": "cleanup",
-            "cmd_backend": "shred"
+            "cmd_backend": "shred",
+            "is_slow":"true"
         },
         {
             "arguments": {
@@ -758,7 +760,8 @@
             "name": "nuke.hd",
             "type": "shell",
             "category": "cleanup",
-            "cmd_backend": "shred"
+            "cmd_backend": "shred",
+            "is_slow":"true"
         },
         {
             "command": "sudo find /var/log -type f -exec shred -u {} ;",
@@ -931,7 +934,8 @@
             "name": "web.download",
             "type": "shell",
             "category": "web",
-            "cmd_backend": "wget"
+            "cmd_backend": "wget",
+            "is_slow": "true"
         },
         {
             "arguments": {
@@ -959,7 +963,8 @@
             "name": "scanner.ip",
             "type": "shell",
             "category": "security",
-            "cmd_backend": "witchcraft"
+            "cmd_backend": "witchcraft",
+            "is_slow":"maybe"
         },
         {
             "arguments": {

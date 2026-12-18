@@ -1,4 +1,4 @@
-from witchcraft.spellbook.webui.builder import gen_wrapper
+from witchcraft.interface.web.builder import gen_wrapper
 from witchcraft.interface.mcp.mcp_server import mcp_server_wrapper
 from witchcraft.interface.ai.harpia_agent import harpia_ask_wrapper
 from witchcraft.interface.cli.interactive import harpia_cli_wrapper

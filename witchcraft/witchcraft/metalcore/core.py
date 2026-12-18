@@ -358,6 +358,14 @@ def net_parser(args_v: list):
 
     for bind in database:
         if bind_name == bind.get("name") and "wfex" not in bind_name:
+            is_slow = bind.get("is_slow")
+            if is_slow == "true":
+                eyeliner(f"[exec_with_warning] :: {bind_name} | This is a slow operation", "red")
+            elif is_slow == "maybe":
+                eyeliner(f"[exec_with_warning] :: {bind_name} | This is a slow operation", "yellow")
+            else:
+                eyeliner(f"[exec] :: {bind_name}")
+
             cmd = bind.get("command")
             arguments = bind.get("arguments")
             if arguments is not None:
@@ -383,7 +391,6 @@ def net_parser(args_v: list):
             net_logger(output.get("stderr"), newline=True)
 
         if output.get("stdout"):
-            eyeliner(f"[exec] :: {bind_name}")
             net_logger(output.get("stdout"), newline=True)
 
         return output.get("status")
@@ -505,46 +512,52 @@ def get_args_v():
 
 def net_shell_router(fn_registry = {}, script_path = None):
 
-    if script_path:
-        bf = net_exec(f"bash {script_path}")
-        print(bf.get("stdout"))
+    try:
+        if script_path:
+            bf = net_exec(f"bash {script_path}")
+            print(bf.get("stdout"))
 
-    args_v = get_args_v()
-    args_v.pop(0)
+        args_v = get_args_v()
+        args_v.pop(0)
 
-    global NT_SETUP_COLORS
-    for config in args_v:
-        if config == "--output_mode_html":
-            args_v.remove("--output_mode_html")
-            NT_SETUP_COLORS = "html"
-        
-        if config == "--output_mode_none":
-            args_v.remove("--output_mode_none")
-            NT_SETUP_COLORS = "none"
+        global NT_SETUP_COLORS
+        for config in args_v:
+            if config == "--output_mode_html":
+                args_v.remove("--output_mode_html")
+                NT_SETUP_COLORS = "html"
+            
+            if config == "--output_mode_none":
+                args_v.remove("--output_mode_none")
+                NT_SETUP_COLORS = "none"
 
-    if len(args_v) == 0:
-        net_logger(BANNER, "magenta", "bold", True)
-        sys.exit(0)
+        if len(args_v) == 0:
+            net_logger(BANNER, "magenta", "bold", True)
+            sys.exit(0)
 
-    name = args_v[0]
+        name = args_v[0]
 
-    if name == "version":
-        net_logger(NT_VERSION, "green", "bold", True)
-        sys.exit(0)
+        if name == "version":
+            net_logger(NT_VERSION, "green", "bold", True)
+            sys.exit(0)
 
-    if name == "help":
-        dynamic_manual(args_v)
-        sys.exit(0)
+        if name == "help":
+            dynamic_manual(args_v)
+            sys.exit(0)
 
-    if fn_registry != {}:
-        fn_name = args_v[0].replace("wfex.", "")
-        fn_func = fn_registry.get(fn_name)
-        if fn_func is not None:
-           sys.exit(fn_func(args_v))
-                
+        if fn_registry != {}:
+            fn_name = args_v[0].replace("wfex.", "")
+            fn_func = fn_registry.get(fn_name)
+            if fn_func is not None:
+                sys.exit(fn_func(args_v))
+                    
 
-    output = net_parser(args_v)
-    if output == 128:
-        if NT_ENABLE_ARBITRARY_SHELL:
-            output = net_exec(" ".join(args_v))
-            exit(output.get("status") or 0)
+        output = net_parser(args_v)
+        if output == 128:
+            if NT_ENABLE_ARBITRARY_SHELL:
+                output = net_exec(" ".join(args_v))
+                exit(output.get("status") or 0)
+
+
+    except KeyboardInterrupt:
+        eyeliner("[INFO] :: Process killed, good bye!")
+        sys.exit(130)

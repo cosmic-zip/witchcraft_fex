@@ -37,7 +37,7 @@ DEFAULT_ZTOKEN = os.getenv(
 DEFAULT_USER = os.getenv("NT_SERVER_USER", "admin")
 DEFAULT_PASS = os.getenv("NT_SERVER_PASS", "cosmic")
 SESSION_TIMEOUT_SEC = int(os.getenv("NT_SESSION_TIMEOUT", "86400"))  # 24 hours
-EXEC_TIMEOUT_SEC = int(os.getenv("NT_EXEC_TIMEOUT", "30"))
+EXEC_TIMEOUT_SEC = int(os.getenv("NT_EXEC_TIMEOUT", "3600")) # 1 hour
 
 
 # ----------------------------------------------------------------------
