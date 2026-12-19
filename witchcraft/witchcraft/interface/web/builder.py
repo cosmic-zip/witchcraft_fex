@@ -7,8 +7,8 @@ import json
 import re
 from html import escape
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-WEBUI_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__name__))
+WEBUI_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "spellbook/webui/"))
 COMPONENTS_DIR = os.path.join(WEBUI_DIR, "components", "tools")
 INDEX_HTML_PATH = os.path.join(WEBUI_DIR, "index.html")
 

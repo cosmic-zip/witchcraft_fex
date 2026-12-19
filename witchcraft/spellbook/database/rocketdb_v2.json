@@ -926,9 +926,12 @@
                 },
                 "wait": {
                     "description": "Delay duration in seconds"
+                },
+                "only": {
+                    "description": "Blocks any parent directory that wont start with the given path"
                 }
             },
-            "command": "wget --recursive -U 'Mozilla/5.0 (X11; Linux x86_64; rv:130.0) Gecko/20100101 Firefox/130.0' --page-requisites --html-extension --convert-links --restrict-file-names=windows --wait=@@wait --random-wait --tries=30 --no-clobber --limit-rate=@@rate --no-parent @@url -P @@path",
+            "command": "wget --recursive -U 'Mozilla/5.0 (X11; Linux x86_64; rv:130.0) Gecko/20100101 Firefox/130.0' --page-requisites --html-extension --convert-links --restrict-file-names=windows --wait=@@wait --random-wait --tries=30 --no-clobber --limit-rate=@@rate --no-parent @@url -P @@path -I @@only",
             "description": "Downloads a full webpage or open directory recursively, including all necessary resources (images, CSS, JS) for offline viewing. It only downloads content at and below the specified URL, without mirroring the entire site. Supports polite scraping with adjustable wait times, optional rate limits, and retries while preserving existing files.",
             "extends": {},
             "name": "web.download",
