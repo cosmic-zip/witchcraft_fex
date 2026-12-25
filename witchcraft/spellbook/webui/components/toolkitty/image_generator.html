@@ -1,0 +1,33 @@
+<div class="tk-tool" data-tk-tool="image_generator">
+  <header class="tk-tool-header">
+    <h2 class="tk-tool-title">Image Generator</h2>
+    <p class="tk-tool-desc">Generates local placeholder images (SVG and Canvas PNG export).</p>
+  </header>
+  <form class="tk-form">
+    <div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_width">Width (px)</label><input class="tk-input" id="tk_width" name="width" type="number" value="400" step="any"></div>
+<div class="tk-field"><label class="tk-label" for="tk_height">Height (px)</label><input class="tk-input" id="tk_height" name="height" type="number" value="240" step="any"></div>
+</div><div class="tk-row">
+<div class="tk-field"><label class="tk-label" for="tk_bg_color">Background Color</label><input class="tk-input" id="tk_bg_color" name="bg_color" type="text" value="#111111"></div>
+<div class="tk-field"><label class="tk-label" for="tk_text_color">Text Color</label><input class="tk-input" id="tk_text_color" name="text_color" type="text" value="#1fff00"></div>
+<div class="tk-field"><label class="tk-label" for="tk_text">Label Text</label><input class="tk-input" id="tk_text" name="text" type="text" value="400x240"></div>
+</div>
+    <div class="tk-actions">
+      <button type="submit" class="tk-btn">Generate Image</button>
+      <button type="reset" class="tk-btn tk-btn-sec">Clear</button>
+      <button type="button" class="tk-btn tk-btn-sec" data-tk-download-svg>Download SVG</button><button type="button" class="tk-btn tk-btn-sec" data-tk-download-png>Download PNG</button>
+    </div>
+  </form>
+  <div class="tk-preview-box" data-tk-preview></div>
+  <div class="tk-result-box">
+    <div class="tk-result-bar">
+      <span class="tk-result-label">OUTPUT</span>
+      <div class="tk-actions">
+        <span class="tk-copy-status" data-tk-copy-status></span>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-copy>Copy</button>
+        <button type="button" class="tk-btn tk-btn-sec" data-tk-download-txt>Download .txt</button>
+      </div>
+    </div>
+    <pre class="tk-output" data-tk-output></pre>
+  </div>
+</div>
