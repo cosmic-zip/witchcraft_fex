@@ -1,12 +1,20 @@
 import os
 from witchcraft.metalcore.core import *
 
-def llama_api_server(host: str, port: int, model: str) -> int:
+def llama_api_server(host: str, port: int, model: str, backend: str) -> int:
     default_model = f"{NT_DATAROOT}models/model.gguf"
+    backends = ["llama", "prism"]
     if model == "":
         model = default_model
 
-    command = f"{NT_DATAROOT}pkg/llama/llama-server --host {host} --port {port} -m {model} --jinja --ctx-size 3000 --batch-size 8 --repeat-last-n 64 --repeat-penalty 1.1"
+    if backend not in backends:
+        net_logger(f"Harpia server failed to start :: Invalid backend {backend}, must be one of {backends}", color="red", style="bold", newline=True)
+        return 1
+
+    if backend == "prism": 
+        backend = "llama-prism"
+
+    command = f"{NT_DATAROOT}pkg/{backend}/llama-server --host {host} --port {port} -m {model} --jinja --ctx-size 3000 --batch-size 8 --repeat-last-n 64 --repeat-penalty 1.1"
     net_logger("Harpia (llama server) is loading the model and may take a while, update the web ui!", color="green", style="bold", newline=True)
 
     buffer = net_exec(command)
@@ -24,7 +32,7 @@ def llama_api_server(host: str, port: int, model: str) -> int:
 
     return 0
 
-def server(host: str, port: str, folder: str, ztoken: str, full: str, model: str) -> int:
+def server(host: str, port: str, folder: str, ztoken: str, full: str, model: str, backend: str) -> int:
 
     spider = SPIDER
 
@@ -33,7 +41,7 @@ def server(host: str, port: str, folder: str, ztoken: str, full: str, model: str
             if not model:
                 net_logger(f"[ERROR] :: Not model given, model is: {model}", "red", "bold")
                 exit(1)            
-            os.system(f"./main.py server.harpia --host {host} --port 5599 --model {model} &")
+            os.system(f"./main.py server.harpia --host {host} --port 5599 --model {model} --backend {backend} &")
 
         eyeliner("WitchcraftFEX webui server is running!")
         net_logger(spider, "magenta", "bold", False)
@@ -65,12 +73,19 @@ def server_llama_wrapper(args_v):
     host = search_arg(args_v, "host")
     port = search_arg(args_v, "port")
     model = search_arg(args_v, "model")
-    return  llama_api_server(host, port, model) 
+    backend = search_arg(args_v, "backend")
+    return  llama_api_server(host, port, model, backend) 
 
 def server_default_wrapper(args_v):
     ztoken = NT_COSMIC_SIGKEY
     model = f"{NT_DATAROOT}models/model.gguf"
-    return server("localhost", "5500", f"{NT_DATAROOT}webui", ztoken, "yes", model)
+    return server("localhost", "5500", f"{NT_DATAROOT}webui", ztoken, "yes", model, "llama")
+
+
+def server_default_prism_wrapper(args_v):
+    ztoken = NT_COSMIC_SIGKEY
+    model = f"{NT_DATAROOT}models/model.gguf"
+    return server("localhost", "5500", f"{NT_DATAROOT}webui", ztoken, "yes", model, "prism")
 
 def server_minimal_wrapper(args_v):
     ztoken = NT_COSMIC_SIGKEY
@@ -82,8 +97,9 @@ def server_wrapper(args_v):
     folder = search_arg(args_v, "folder")
     full = search_arg(args_v, "full", False)
     model = search_arg(args_v, "model")
+    backend = search_arg(args_v, "backend")
     ztoken = NT_COSMIC_SIGKEY
-    return server(host, port, folder, ztoken, full, model)
+    return server(host, port, folder, ztoken, full, model, backend)
 
 def net_setup_default_model(args_v):
     model = search_arg(args_v, "model")

@@ -21,6 +21,7 @@ FN_REGISTRY = {
     "server": server_wrapper,
     "server.harpia": server_llama_wrapper,
     "server.default": server_default_wrapper,
+    "server.prism": server_default_prism_wrapper,
     "server.minimal": server_minimal_wrapper,
     "server.mcp": mcp_server_wrapper,
     "harpia.mcp": mcp_server_wrapper,
