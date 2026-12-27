@@ -251,7 +251,8 @@
             "name": "disk.dump",
             "type": "shell",
             "category": "system",
-            "cmd_backend": "dc3dd"
+            "cmd_backend": "dc3dd",
+            "is_slow":"true"
         },
         {
             "arguments": {
@@ -744,7 +745,8 @@
             "name": "nuke.file",
             "type": "shell",
             "category": "cleanup",
-            "cmd_backend": "shred"
+            "cmd_backend": "shred",
+            "is_slow":"true"
         },
         {
             "arguments": {
@@ -758,7 +760,8 @@
             "name": "nuke.hd",
             "type": "shell",
             "category": "cleanup",
-            "cmd_backend": "shred"
+            "cmd_backend": "shred",
+            "is_slow":"true"
         },
         {
             "command": "sudo find /var/log -type f -exec shred -u {} ;",
@@ -923,15 +926,19 @@
                 },
                 "wait": {
                     "description": "Delay duration in seconds"
+                },
+                "only": {
+                    "description": "Blocks any parent directory that wont start with the given path"
                 }
             },
-            "command": "wget --recursive -U 'Mozilla/5.0 (X11; Linux x86_64; rv:130.0) Gecko/20100101 Firefox/130.0' --page-requisites --html-extension --convert-links --restrict-file-names=windows --wait=@@wait --random-wait --tries=30 --no-clobber --limit-rate=@@rate --no-parent @@url -P @@path",
+            "command": "wget --recursive -U 'Mozilla/5.0 (X11; Linux x86_64; rv:130.0) Gecko/20100101 Firefox/130.0' --page-requisites --html-extension --convert-links --restrict-file-names=windows --wait=@@wait --random-wait --tries=30 --no-clobber --limit-rate=@@rate --no-parent -P websites/@@path -I @@only @@url",
             "description": "Downloads a full webpage or open directory recursively, including all necessary resources (images, CSS, JS) for offline viewing. It only downloads content at and below the specified URL, without mirroring the entire site. Supports polite scraping with adjustable wait times, optional rate limits, and retries while preserving existing files.",
             "extends": {},
             "name": "web.download",
             "type": "shell",
             "category": "web",
-            "cmd_backend": "wget"
+            "cmd_backend": "wget",
+            "is_slow": "true"
         },
         {
             "arguments": {
@@ -959,7 +966,8 @@
             "name": "scanner.ip",
             "type": "shell",
             "category": "security",
-            "cmd_backend": "witchcraft"
+            "cmd_backend": "witchcraft",
+            "is_slow":"maybe"
         },
         {
             "arguments": {

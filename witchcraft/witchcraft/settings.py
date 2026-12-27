@@ -1,11 +1,4 @@
-try:
-    from spellbook.webui.builder import gen_wrapper
-except ImportError:
-    try:
-        from witchcraft.spellbook.webui.builder import gen_wrapper
-    except ImportError:
-        def gen_wrapper(args_v=None):
-            return 0
+from witchcraft.interface.web.builder import gen_wrapper
 from witchcraft.interface.mcp.mcp_server import mcp_server_wrapper
 from witchcraft.interface.ai.harpia_agent import harpia_ask_wrapper
 from witchcraft.interface.cli.interactive import harpia_cli_wrapper
@@ -28,6 +21,7 @@ FN_REGISTRY = {
     "server": server_wrapper,
     "server.harpia": server_llama_wrapper,
     "server.default": server_default_wrapper,
+    "server.prism": server_default_prism_wrapper,
     "server.minimal": server_minimal_wrapper,
     "server.mcp": mcp_server_wrapper,
     "harpia.mcp": mcp_server_wrapper,

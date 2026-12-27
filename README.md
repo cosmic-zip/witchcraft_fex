@@ -38,8 +38,6 @@ What about the contents? Well exists a `monorepo.md` you should read it to under
 - `bloodmoon-os` is the opsec OS, lightweight and "customizable", it's not a full capable OS, the objective is to run on cyberdecks and help me (you) to understand OS and Linux in deeph.
  
 
-> This repo included hand made and IA assited code, somethings like the rocket_db is almost 100% IA created (with some tweaks). I don't mind code IA code that I can explain.
-
 > 2026, cosmic-zip
 
 ## WitchcraftFEX
@@ -54,7 +52,7 @@ WitchcraftFEX features an automated playbook generation system based on vulnerab
 
 From the genesis file, a parser combined with a template engine (built from scratch) generates Web, CLI, and API interfaces. The most commonly used are CLI and Web. The API interface is experimental and may not function correctly.
 
-**Important: This project has a custom web server implemented from scratch using GO. This server allows code execution and remote command execution, so it must not be exposed to any network. Always run it in localhost or inside a NATed virtual machine.**
+**Important: This server allows code execution, always run it in localhost or inside a NATed virtual machine.**
 
 The user (you) interacts only with the interfaces, which provide a standardized way to engage with all submodules, extensions, plugins, and native functions.
 

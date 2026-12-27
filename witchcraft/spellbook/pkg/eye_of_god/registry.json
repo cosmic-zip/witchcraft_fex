@@ -1,0 +1,12 @@
+{
+    "name": "WitchcraftEOG",
+    "package": "eye_of_god",
+    "desciprtion": "WitchcraftFEX Eye of GOD pkg for data serialization and storage: everything about everyone! all Datatypes wellcome",
+    "version": "0.0.1",
+    "platforms": [
+        "python"
+    ],
+    "format": "script",
+    "source": "https://github.com/cosmic-zip/witchcraft_fex",
+    "licence": "AGPLv3"
+}

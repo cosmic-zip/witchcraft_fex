@@ -29,6 +29,7 @@ from typing import Tuple, Optional, Dict, Any
 DEFAULT_HOST = os.getenv("NT_SERVER_HOST", "0.0.0.0")
 DEFAULT_PORT = int(os.getenv("NT_SERVER_PORT", "5500"))
 DEFAULT_FOLDER = os.getenv("NT_SERVER_FOLDER", "spellbook/webui")
+_AUTO_PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 DEFAULT_ZTOKEN = os.getenv(
     "NT_COSMIC_SIGKEY",
     "b7a5f1f46944d5cc438646c547e20b177257608b5dfff41d7c5f063a6ea092fe"
@@ -36,7 +37,7 @@ DEFAULT_ZTOKEN = os.getenv(
 DEFAULT_USER = os.getenv("NT_SERVER_USER", "admin")
 DEFAULT_PASS = os.getenv("NT_SERVER_PASS", "cosmic")
 SESSION_TIMEOUT_SEC = int(os.getenv("NT_SESSION_TIMEOUT", "86400"))  # 24 hours
-EXEC_TIMEOUT_SEC = int(os.getenv("NT_EXEC_TIMEOUT", "30"))
+EXEC_TIMEOUT_SEC = int(os.getenv("NT_EXEC_TIMEOUT", "3600")) # 1 hour
 
 
 # ----------------------------------------------------------------------
@@ -294,6 +295,9 @@ class WitchcraftRequestHandler(BaseHTTPRequestHandler):
         # API: Real-time System Statistics Dashboard
         if path in ("/api/system/stats", "/api/stats"):
             try:
+                for candidate in (self.project_root, _AUTO_PROJECT_ROOT):
+                    if candidate and candidate not in sys.path:
+                        sys.path.insert(0, candidate)
                 from witchcraft.modules.system.nt_stats import get_system_metrics
                 stats = get_system_metrics()
                 self.send_json(200, stats)
@@ -342,6 +346,10 @@ class WitchcraftRequestHandler(BaseHTTPRequestHandler):
         # Route: Harpia AI + MCP Chat (/api/harpia/chat)
         if path == "/api/harpia/chat":
             self.handle_harpia_chat(body)
+            return
+
+        if path == "/api/harpia/approve":
+            self.handle_harpia_approve(body)
             return
 
         # Route: MCP JSON-RPC Server Endpoint (/api/mcp or /mcp)
@@ -480,6 +488,8 @@ class WitchcraftRequestHandler(BaseHTTPRequestHandler):
         prompt = str(data.get("prompt", "")).strip()
         history = data.get("history") or []
         direct_tool = data.get("tool")
+        shell_mode = data.get("shell_mode")
+        max_steps = data.get("max_steps")
 
         if not prompt and not direct_tool:
             self.send_json(400, {"error": "Prompt or tool is required"})
@@ -489,10 +499,50 @@ class WitchcraftRequestHandler(BaseHTTPRequestHandler):
             if self.project_root not in sys.path:
                 sys.path.insert(0, self.project_root)
             from witchcraft.interface.ai.harpia_agent import harpia_chat
-            result = harpia_chat(prompt=prompt, history=history, direct_tool=direct_tool)
+            result = harpia_chat(
+                prompt=prompt,
+                history=history,
+                direct_tool=direct_tool,
+                shell_mode=shell_mode,
+                max_steps=max_steps,
+            )
             self.send_json(200, result)
         except Exception as e:
             self.send_json(500, {"error": f"Harpia execution failed: {str(e)}"})
+
+    def handle_harpia_approve(self, body: str):
+        try:
+            data = json.loads(body) if body else {}
+        except Exception:
+            self.send_json(400, {"error": "Invalid JSON payload"})
+            return
+
+        body_ztoken = data.get("ztoken")
+        is_auth, _ = self.is_authenticated(body_token=body_ztoken)
+        if not is_auth:
+            self.send_json(401, {"error": "Unauthorized: valid session or ztoken required"})
+            return
+
+        session_id = str(data.get("session_id", "")).strip()
+        if not session_id:
+            self.send_json(400, {"error": "session_id is required"})
+            return
+
+        approved = bool(data.get("approved", False))
+        edited_command = data.get("edited_command")
+
+        try:
+            if self.project_root not in sys.path:
+                sys.path.insert(0, self.project_root)
+            from witchcraft.interface.ai.harpia_agent import harpia_resume_approval
+            result = harpia_resume_approval(
+                session_id=session_id,
+                approved=approved,
+                edited_command=edited_command,
+            )
+            self.send_json(200, result)
+        except Exception as e:
+            self.send_json(500, {"error": f"Harpia approval failed: {str(e)}"})
 
     def handle_exec(self, body: str):
         """Execute WitchcraftFEX command with authentication check."""
@@ -648,6 +698,9 @@ def create_server(
     handler_class.auth_manager = AuthManager(username=username, password=password)
     handler_class.logger = logger
     handler_class.project_root = os.path.abspath(project_root)
+    for candidate in (handler_class.project_root, _AUTO_PROJECT_ROOT):
+        if candidate and candidate not in sys.path:
+            sys.path.insert(0, candidate)
 
     server = ThreadedHTTPServer((host, port), handler_class)
     return server, handler_class
