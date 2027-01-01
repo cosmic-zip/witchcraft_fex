@@ -53,6 +53,7 @@
 
 
 
+
                 <div class="category-group">
                     <button type="button" class="sidebar-category-btn"
                         onclick="toggleCategory('cat_network')">NETWORK</button>
@@ -176,9 +177,17 @@
                     <button type="button" class="sidebar-category-btn"
                         onclick="toggleCategory('cat_web')">WEB</button>
                     <div class="sidebar-category-menu" id="cat_web">
-                        <button type="button" class="sidebar-submit" hx-get="components/tools/web.download.html"
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/web.down.page.html"
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
-                            web.download
+                            web.down.page
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/web.down.video.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            web.down.video
+                        </button>
+                        <button type="button" class="sidebar-submit" hx-get="components/tools/web.down.audio.html"
+                            hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
+                            web.down.audio
                         </button>
                         <button type="button" class="sidebar-submit" hx-get="components/tools/curl.get.simple.html"
                             hx-target="#dynamic_tool_container" hx-swap="innerHTML" onclick="openDynamicTool()">
@@ -961,6 +970,7 @@
                         </button>
                     </div>
                 </div>
+
 
 
 
