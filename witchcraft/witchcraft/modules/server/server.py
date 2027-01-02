@@ -89,7 +89,7 @@ def server_default_prism_wrapper(args_v):
 
 def server_minimal_wrapper(args_v):
     ztoken = NT_COSMIC_SIGKEY
-    return server("localhost", "5500", f"{NT_DATAROOT}webui", ztoken, "no", None)
+    return server("localhost", "5500", f"{NT_DATAROOT}webui", ztoken, "no", None, "")
 
 def server_wrapper(args_v):
     host = search_arg(args_v, "host")

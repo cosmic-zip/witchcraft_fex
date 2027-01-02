@@ -252,7 +252,7 @@
             "type": "shell",
             "category": "system",
             "cmd_backend": "dc3dd",
-            "is_slow":"true"
+            "is_slow": "true"
         },
         {
             "arguments": {
@@ -746,7 +746,7 @@
             "type": "shell",
             "category": "cleanup",
             "cmd_backend": "shred",
-            "is_slow":"true"
+            "is_slow": "true"
         },
         {
             "arguments": {
@@ -761,7 +761,7 @@
             "type": "shell",
             "category": "cleanup",
             "cmd_backend": "shred",
-            "is_slow":"true"
+            "is_slow": "true"
         },
         {
             "command": "sudo find /var/log -type f -exec shred -u {} ;",
@@ -934,10 +934,52 @@
             "command": "wget --recursive -U 'Mozilla/5.0 (X11; Linux x86_64; rv:130.0) Gecko/20100101 Firefox/130.0' --page-requisites --html-extension --convert-links --restrict-file-names=windows --wait=@@wait --random-wait --tries=30 --no-clobber --limit-rate=@@rate --no-parent -P websites/@@path -I @@only @@url",
             "description": "Downloads a full webpage or open directory recursively, including all necessary resources (images, CSS, JS) for offline viewing. It only downloads content at and below the specified URL, without mirroring the entire site. Supports polite scraping with adjustable wait times, optional rate limits, and retries while preserving existing files.",
             "extends": {},
-            "name": "web.download",
+            "name": "web.down.page",
             "type": "shell",
             "category": "web",
             "cmd_backend": "wget",
+            "is_slow": "true"
+        },
+        {
+            "arguments": {
+                "output_path": {
+                    "description": "Set the output directory path for the downloaded video"
+                },
+                "deno_path": {
+                    "description": "Path to the Deno runtime binary (e.g. /home/cosmic/.deno/bin/deno)"
+                },
+                "url": {
+                    "description": "Target complete URL path with http/https"
+                }
+            },
+            "command": "yt-dlp -P @@output_path -f \"bv*[height<=1080]+ba/b[height<=1080]\" --js-runtimes deno:@@deno_path --embed-thumbnail --embed-metadata -o \"%(title)s.%(ext)s\" @@url",
+            "description": "Downloads a video at the best quality up to 1080p without upscaling (keeps original resolution if lower). Merges the best video and audio streams, embeds the thumbnail and metadata, and saves to the specified output directory.",
+            "extends": {},
+            "name": "web.down.video",
+            "type": "shell",
+            "category": "web",
+            "cmd_backend": "yt-dlp",
+            "is_slow": "true"
+        },
+        {
+            "arguments": {
+                "output_path": {
+                    "description": "Set the output directory path for the downloaded audio"
+                },
+                "deno_path": {
+                    "description": "Path to the Deno runtime binary (e.g. /home/cosmic/.deno/bin/deno)"
+                },
+                "url": {
+                    "description": "Target complete URL path with http/https"
+                }
+            },
+            "command": "yt-dlp -P @@output_path -x --audio-format mp3 --audio-quality 0 --js-runtimes deno:@@deno_path --embed-thumbnail --embed-metadata -o \"%(title)s.%(ext)s\" @@url",
+            "description": "Extracts audio from a video and converts it to MP3 at the best available quality (VBR ~0). Embeds the thumbnail and metadata, and saves to the specified output directory.",
+            "extends": {},
+            "name": "web.down.audio",
+            "type": "shell",
+            "category": "web",
+            "cmd_backend": "yt-dlp",
             "is_slow": "true"
         },
         {
@@ -967,7 +1009,7 @@
             "type": "shell",
             "category": "security",
             "cmd_backend": "witchcraft",
-            "is_slow":"maybe"
+            "is_slow": "maybe"
         },
         {
             "arguments": {
